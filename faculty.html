@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching Staff | PCCOE Civil Engineering</title>
+  <meta name="description" content="Teaching Staff and Faculty Profiles — Department of Civil Engineering, Pimpri Chinchwad College of Engineering (PCCOE), Pune.">
+  <meta name="theme-color" content="#073860">
+  <link rel="icon" type="image/webp" href="assets/images/PCCOE_icon.webp">
+
+  <!-- Fonts and icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main-content">
+  <section class="civil-page-hero">
+    <div class="container">
+      <h1 class="civil-page-hero-title">Teaching Staff</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item">Faculty &amp; Staff</li>
+          <li class="breadcrumb-item active" aria-current="page">Teaching Staff</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="civil-page-body">
+    <div class="container">
+      <div class="row g-4">
+        <aside class="col-lg-3">
+          <div class="civil-side-stack">
+            <nav id="side-menu" data-sidebar="people" aria-label="Section menu"></nav>
+            <div id="video-card"></div>
+          </div>
+        </aside>
+
+        <!-- ===== PAGE CONTENT START ===== -->
+        <div class="col-lg-9 civil-content">
+          <div class="card">
+            <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <span>Faculties at Civil Department, PCCOE</span>
+              <a href="assets/pdf/Faculty_list.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-civil-doc">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Faculty List (PDF)
+              </a>
+            </div>
+            <div class="card-body">
+              <div class="civil-faculty-toolbar">
+                <div class="civil-filter-pills" role="group" aria-label="Filter faculty by designation">
+                  <button type="button" class="civil-filter-pill active" data-filter="all">All (17)</button>
+                  <button type="button" class="civil-filter-pill" data-filter="professor">Professors (2)</button>
+                  <button type="button" class="civil-filter-pill" data-filter="associate">Associate Professors (3)</button>
+                  <button type="button" class="civil-filter-pill" data-filter="assistant">Assistant Professors (12)</button>
+                </div>
+                <div class="flex-grow-1" style="max-width: 280px;">
+                  <input type="search" id="facultySearch" class="form-control form-control-sm" placeholder="Filter by name or area of interest..." aria-label="Filter faculty">
+                </div>
+              </div>
+
+              <div class="accordion" id="facultyAccordion"></div>
+              <p id="facultyEmpty" class="text-muted text-center py-4 d-none mb-0">No matching faculty profiles found.</p>
+            </div>
+          </div>
+        </div>
+        <!-- ===== PAGE CONTENT END ===== -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="data/faculty-data.js"></script>
+<script>
+(function () {
+  var listEl = document.getElementById('facultyAccordion');
+  var emptyEl = document.getElementById('facultyEmpty');
+  var searchEl = document.getElementById('facultySearch');
+  var filterBtns = document.querySelectorAll('.civil-filter-pill');
+  var activeCat = 'all';
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render() {
+    var q = (searchEl.value || '').toLowerCase().trim();
+    var filtered = (window.CIVIL_FACULTY_DATA || CIVIL_FACULTY_DATA || []).filter(function (f) {
+      if (activeCat !== 'all' && f.category !== activeCat) return false;
+      if (!q) return true;
+      return (f.name + ' ' + f.designation + ' ' + f.aoi + ' ' + f.qualification).toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = '';
+      emptyEl.classList.remove('d-none');
+      return;
+    }
+    emptyEl.classList.add('d-none');
+
+    listEl.innerHTML = filtered.map(function (f, idx) {
+      var collapseId = 'facultyCollapse-' + f.id;
+      var headingId = 'facultyHeading-' + f.id;
+      var expanded = idx === 0 ? 'true' : 'false';
+      var showCls = idx === 0 ? ' show' : '';
+      var collapsedCls = idx === 0 ? '' : ' collapsed';
+      var personalBtn = f.personalWebsite
+        ? '<a class="btn btn-primary btn-sm" href="' + esc(f.personalWebsite) + '" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe me-1" aria-hidden="true"></i> View Profile</a>'
+        : '';
+      var scholarBtn = f.googleScholar
+        ? '<a class="btn btn-outline-primary btn-sm" href="' + esc(f.googleScholar) + '" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-graduation-cap me-1" aria-hidden="true"></i> Google Scholar</a>'
+        : '';
+      var linksRow = (personalBtn || scholarBtn)
+        ? '<tr><td colspan="2"><div class="d-flex flex-wrap gap-2 py-1">' + personalBtn + scholarBtn + '</div></td></tr>'
+        : '';
+
+      return (
+        '<div class="accordion-item">' +
+          '<h3 class="accordion-header" id="' + headingId + '">' +
+            '<button class="accordion-button' + collapsedCls + '" type="button" data-bs-toggle="collapse" data-bs-target="#' + collapseId + '" aria-expanded="' + expanded + '" aria-controls="' + collapseId + '">' +
+              '<span><strong>' + esc(f.name) + '</strong> <small class="text-muted ms-2">' + esc(f.designation) + '</small></span>' +
+            '</button>' +
+          '</h3>' +
+          '<div id="' + collapseId + '" class="accordion-collapse collapse' + showCls + '" aria-labelledby="' + headingId + '" data-bs-parent="#facultyAccordion">' +
+            '<div class="accordion-body">' +
+              '<div class="row g-4 align-items-start">' +
+                '<div class="col-md-4 text-center">' +
+                  '<div class="card border-0 bg-light p-3 h-100 align-items-center">' +
+                    '<img src="' + esc(f.image) + '" alt="' + esc(f.name) + '" class="civil-faculty-photo mb-3" loading="lazy">' +
+                    '<h4 class="card-title h6 mb-1">' + esc(f.name) + '</h4>' +
+                    (f.designation ? '<p class="text-muted small mb-0">' + esc(f.designation) + '</p>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="col-md-8">' +
+                  '<div class="table-responsive">' +
+                    '<table class="table mb-0">' +
+                      '<tbody>' +
+                        '<tr><th scope="row">Name</th><td>' + esc(f.name) + '</td></tr>' +
+                        (f.designation ? '<tr><th scope="row">Designation</th><td>' + esc(f.designation) + '</td></tr>' : '') +
+                        (f.qualification ? '<tr><th scope="row">Qualification</th><td>' + esc(f.qualification) + '</td></tr>' : '') +
+                        (f.experience ? '<tr><th scope="row">Experience</th><td>' + esc(f.experience) + '</td></tr>' : '') +
+                        (f.aoi ? '<tr><th scope="row">Area of Interest</th><td>' + esc(f.aoi) + '</td></tr>' : '') +
+                        (f.email ? '<tr><th scope="row">Email Id</th><td><a href="mailto:' + esc(f.email) + '">' + esc(f.email) + '</a></td></tr>' : '') +
+                        (f.phone ? '<tr><th scope="row">Contact No.</th><td><a href="tel:' + esc(f.phone) + '">' + esc(f.phone) + '</a></td></tr>' : '') +
+                        linksRow +
+                      '</tbody>' +
+                    '</table>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-filter');
+      render();
+    });
+  });
+
+  searchEl.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>
