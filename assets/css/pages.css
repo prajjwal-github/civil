@@ -135,7 +135,15 @@
 }
 
 /* 3. MODERN CONTENT CARDS & TYPOGRAPHY */
-.civil-content { color: var(--text-secondary); min-width: 0; }
+.civil-content { color: var(--text-secondary); min-width: 0; overflow-wrap: anywhere; }
+.civil-content .footer-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-main);
+  padding: 0.45rem 0;
+}
 .civil-content > .card,
 .civil-content > div > .card { margin-bottom: 1.75rem; }
 
@@ -317,3 +325,95 @@
   border-radius: var(--radius-md);
   border: 2px solid var(--border-light);
 }
+
+/* 7. RESPONSIVE GALLERIES & CAROUSEL CONVERSION (No stretching, no face cropping) */
+.civil-content .carousel {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border-light);
+  background: var(--bg-muted);
+}
+
+.civil-content .carousel-item img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  background: #0b1e36;
+}
+
+.civil-content .carousel-caption-bar {
+  background: var(--pccoe-navy-darkest);
+  color: #ffffff;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: center;
+  border-top: 2px solid var(--pccoe-gold-primary);
+}
+
+.civil-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.15rem;
+  margin: 1rem 0;
+}
+
+.civil-gallery-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.civil-gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.civil-gallery-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  background: var(--bg-muted);
+  border-radius: 0;
+  padding: 0.35rem;
+}
+
+.civil-gallery-card .civil-gallery-caption {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--pccoe-navy-darkest);
+  border-top: 1px solid var(--border-light);
+  text-align: center;
+}
+
+.civil-content .section-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--pccoe-navy-darkest);
+  border-bottom: 2px solid var(--pccoe-gold-primary);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.civil-content .accordion-button:not(.collapsed) {
+  background: var(--pccoe-navy-subtle) !important;
+  color: var(--pccoe-navy-darkest) !important;
+}
+
+.civil-content .table thead tr.bg-info th,
+.civil-content .table thead tr.bg-info td,
+.civil-content .table tr.bg-info th,
+.civil-content .table tr.bg-info td {
+  background: var(--pccoe-navy) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
