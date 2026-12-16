@@ -6037,7 +6037,8 @@ body.contrast-high main table.table td {
   border-color: #ffe066 !important;
 }
 
-body.contrast-high .sidebar-header {
+body.contrast-high .sidebar-header,
+body.contrast-high .block-header {
   background: #0b0f17 !important;
   color: #ffe066 !important;
   border-bottom: 2px solid #ffe066 !important;
@@ -6064,9 +6065,15 @@ body.contrast-high .faculty-card-desig {
   color: #f1f5f9 !important;
 }
 
-body.contrast-high a:not(.btn):not(.nav-link-btn):not(.list-group-item.active):not(.sidebar-nav-item.active a) {
+body.contrast-high a:not(.btn):not(.nav-link-btn):not(.glance-btn):not(.list-group-item.active):not(.sidebar-nav-item.active a) {
   color: #7dd3fc !important;
   text-decoration: underline;
+}
+
+body.contrast-high .glance-btn {
+  background: #ffe066 !important;
+  color: #000000 !important;
+  border-color: #ffe066 !important;
 }
 
 body.contrast-high .list-group-item.active,
