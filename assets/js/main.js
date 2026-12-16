@@ -281,7 +281,7 @@ function initMobileNav() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 1180 && navDrawer.classList.contains('open')) closeDrawer();
+    if (window.innerWidth >= 1260 && navDrawer.classList.contains('open')) closeDrawer();
   });
 
   navItems.forEach((item) => {
@@ -290,7 +290,7 @@ function initMobileNav() {
 
     if (dropdown && trigger) {
       trigger.addEventListener('click', (e) => {
-        if (window.innerWidth <= 1180) {
+        if (window.innerWidth < 1260) {
           e.preventDefault();
           const isOpen = item.classList.toggle('open');
           trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
@@ -298,14 +298,14 @@ function initMobileNav() {
       });
     } else if (trigger) {
       trigger.addEventListener('click', () => {
-        if (window.innerWidth <= 1180) closeDrawer();
+        if (window.innerWidth < 1260) closeDrawer();
       });
     }
   });
 
   navDrawer.querySelectorAll('.nav-sub-item > .dropdown-item-link').forEach((subTrigger) => {
     subTrigger.addEventListener('click', (e) => {
-      if (window.innerWidth <= 1180) {
+      if (window.innerWidth < 1260) {
         e.preventDefault();
         e.stopPropagation();
         const subItem = subTrigger.closest('.nav-sub-item');
@@ -320,7 +320,7 @@ function initMobileNav() {
   navDrawer.querySelectorAll('.dropdown-item-link').forEach((link) => {
     if (link.parentElement && link.parentElement.classList.contains('nav-sub-item')) return;
     link.addEventListener('click', () => {
-      if (window.innerWidth <= 1180) closeDrawer();
+      if (window.innerWidth < 1260) closeDrawer();
     });
   });
 }
