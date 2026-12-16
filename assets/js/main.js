@@ -1,85 +1,269 @@
-/* ==========================================================================
-   PCCOE – DEPARTMENT OF CIVIL ENGINEERING
-   Interactive Behaviour & Motion System
-   ========================================================================== */
+/**
+ * PCCOE Department Portal
+ * Frontend Logic & Interactivity (reusable across departments)
+ */
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let shellInitialized = false;
 
-function initShellBehaviour() {
-  if (shellInitialized) return;
-  shellInitialized = true;
+function initPortalInteractions() {
+  if (window.__pccoePortalInteractionsReady || !document.querySelector('.site-navigation')) return;
+  window.__pccoePortalInteractionsReady = true;
   initStickyNav();
+  initHeroSlider();
+  initTestimonialSlider();
+  initTestimonialReadMore();
+  initCounters();
   initMobileNav();
   initBackToTop();
   initAccessibility();
-}
-
-function initPageBehaviour() {
-  initScrollProgress();
-  initFullHero();
-  initReveal();
-  initCounters();
   initNoticeScroll();
+  initWelcomePopup();
+  initPageTransitions();
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initPageBehaviour);
-} else {
-  initPageBehaviour();
-}
+document.addEventListener('DOMContentLoaded', initPortalInteractions);
+document.addEventListener('pccoe:site-shell-ready', initPortalInteractions);
 
-if (window.__civilShellReady) {
-  initShellBehaviour();
-} else {
-  document.addEventListener('civil:shell-ready', initShellBehaviour);
-}
-
-/* 1. STICKY MENU SHADOW */
+/* ==========================================================================
+   1. STICKY NAV ELEVATION
+   ========================================================================== */
 function initStickyNav() {
   const nav = document.querySelector('.site-navigation');
   if (!nav) return;
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+
+  const update = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
-/* 2. MOBILE MENU DRAWER & NESTED SUBMENU ACCORDION */
+/* ==========================================================================
+   2. HERO INTERACTIVE SLIDER
+   ========================================================================== */
+function initHeroSlider() {
+  const slides = document.querySelectorAll('.slide-item');
+  const dots = document.querySelectorAll('.indicator-dot');
+  const prevBtn = document.querySelector('.slider-arrow-btn.prev, .slider-clean-arrow.prev, .slider-arrow.prev');
+  const nextBtn = document.querySelector('.slider-arrow-btn.next, .slider-clean-arrow.next, .slider-arrow.next');
+  const sliderContainer = document.querySelector('.hero-slider');
+  const captionEl = document.getElementById('slideCaptionText');
+
+  if (!slides.length) return;
+
+  let currentSlide = 0;
+  let slideInterval = null;
+  const slideDuration = 5500;
+
+  function showSlide(index) {
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === index);
+      s.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === index);
+      d.setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
+    const cap = slides[index].getAttribute('data-caption');
+    if (captionEl && cap) captionEl.textContent = cap;
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    showSlide((currentSlide + 1) % slides.length);
+  }
+
+  function prevSlide() {
+    showSlide((currentSlide - 1 + slides.length) % slides.length);
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (!prefersReducedMotion) {
+      slideInterval = setInterval(nextSlide, slideDuration);
+    }
+  }
+
+  function stopAutoplay() {
+    if (slideInterval) {
+      clearInterval(slideInterval);
+      slideInterval = null;
+    }
+  }
+
+  if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); startAutoplay(); });
+  if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startAutoplay(); });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => { showSlide(idx); startAutoplay(); });
+  });
+
+  if (sliderContainer) {
+    sliderContainer.addEventListener('mouseenter', stopAutoplay);
+    sliderContainer.addEventListener('mouseleave', startAutoplay);
+
+    let touchStartX = 0;
+    sliderContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      stopAutoplay();
+    }, { passive: true });
+
+    sliderContainer.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) nextSlide();
+      else if (touchEndX - touchStartX > 50) prevSlide();
+      startAutoplay();
+    }, { passive: true });
+  }
+
+  showSlide(0);
+  startAutoplay();
+}
+
+/* ==========================================================================
+   3. TESTIMONIAL SLIDER
+   ========================================================================== */
+function initTestimonialSlider() {
+  const track = document.querySelector('.testimonial-track');
+  const pages = document.querySelectorAll('.testimonial-slide-page');
+  const prevBtn = document.querySelector('.testi-nav-btn.prev');
+  const nextBtn = document.querySelector('.testi-nav-btn.next');
+  const bullets = document.querySelectorAll('.testi-bullet');
+
+  if (!track || !pages.length) return;
+
+  let currentPage = 0;
+
+  function updateTestimonials(pageIndex) {
+    track.style.transform = `translateX(-${pageIndex * 100}%)`;
+    bullets.forEach((b, i) => b.classList.toggle('active', i === pageIndex));
+    currentPage = pageIndex;
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => updateTestimonials((currentPage + 1) % pages.length));
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => updateTestimonials((currentPage - 1 + pages.length) % pages.length));
+  }
+
+  bullets.forEach((bullet, idx) => {
+    bullet.addEventListener('click', () => updateTestimonials(idx));
+  });
+}
+
+function initTestimonialReadMore() {
+  document.querySelectorAll('.testimonial-modern-card .testi-quote').forEach((quote) => {
+    if (quote.nextElementSibling?.classList.contains('testi-toggle-btn')) return;
+    if ((quote.textContent || '').trim().length <= 360) return;
+    quote.classList.add('is-clamped');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'testi-toggle-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = 'Read more';
+    btn.addEventListener('click', () => {
+      const collapsed = quote.classList.toggle('is-clamped');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Read more' : 'Read less';
+    });
+    quote.insertAdjacentElement('afterend', btn);
+  });
+}
+
+/* ==========================================================================
+   4. ANIMATED KPI COUNTERS (Existing Figures Only)
+   ========================================================================== */
+function initCounters() {
+  const counters = document.querySelectorAll('.metric-number');
+  if (!counters.length) return;
+
+  let animated = false;
+
+  function setFinal(el) {
+    const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    el.textContent = `${prefix}${target}${suffix}`;
+  }
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    counters.forEach(setFinal);
+    return;
+  }
+
+  function countUp(el) {
+    const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    const startVal = parseInt(el.getAttribute('data-start') || '0', 10);
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1800;
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = Math.floor(startVal + ease * (target - startVal));
+      el.textContent = `${prefix}${current}${suffix}`;
+      if (progress < 1) requestAnimationFrame(update);
+      else setFinal(el);
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        counters.forEach((counter) => countUp(counter));
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const metricsSection = document.querySelector('.metrics-section');
+  if (metricsSection) observer.observe(metricsSection);
+}
+
+/* ==========================================================================
+   5. MOBILE NAVIGATION & SUBMENUS
+   ========================================================================== */
 function initMobileNav() {
   const siteNav = document.querySelector('.site-navigation');
   const toggleBtn = document.querySelector('.mobile-menu-toggle');
   const closeBtn = document.querySelector('.mobile-drawer-close');
-  const drawer = document.querySelector('.nav-links-wrapper');
-  if (!toggleBtn || !drawer) return;
+  const navDrawer = document.querySelector('.nav-links-wrapper');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  if (!toggleBtn || !navDrawer) return;
 
   let backdrop = document.querySelector('.mobile-backdrop');
   if (!backdrop) {
     backdrop = document.createElement('div');
     backdrop.className = 'mobile-backdrop';
+    backdrop.style.cssText = 'position:fixed;inset:0;background:rgba(4,24,44,0.55);z-index:1040;display:none;';
     document.body.appendChild(backdrop);
   }
 
-  const isMobile = () => window.innerWidth <= 1080;
-
   function openDrawer() {
-    drawer.classList.add('open');
+    navDrawer.classList.add('open');
     if (siteNav) siteNav.classList.add('drawer-open');
-    backdrop.classList.add('show');
-    toggleBtn.setAttribute('aria-expanded', 'true');
+    backdrop.style.display = 'block';
     document.body.style.overflow = 'hidden';
+    toggleBtn.setAttribute('aria-expanded', 'true');
   }
 
   function closeDrawer() {
-    drawer.classList.remove('open');
+    navDrawer.classList.remove('open');
     if (siteNav) siteNav.classList.remove('drawer-open');
-    backdrop.classList.remove('show');
-    toggleBtn.setAttribute('aria-expanded', 'false');
+    backdrop.style.display = 'none';
     document.body.style.overflow = '';
+    toggleBtn.setAttribute('aria-expanded', 'false');
   }
 
   toggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (drawer.classList.contains('open')) closeDrawer();
+    if (navDrawer.classList.contains('open')) closeDrawer();
     else openDrawer();
   });
 
@@ -91,152 +275,75 @@ function initMobileNav() {
   }
 
   backdrop.addEventListener('click', closeDrawer);
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+    if (e.key === 'Escape' && navDrawer.classList.contains('open')) closeDrawer();
   });
 
   window.addEventListener('resize', () => {
-    if (!isMobile() && drawer.classList.contains('open')) closeDrawer();
+    if (window.innerWidth > 1180 && navDrawer.classList.contains('open')) closeDrawer();
   });
 
-  document.querySelectorAll('.nav-item').forEach((item) => {
+  navItems.forEach((item) => {
     const dropdown = item.querySelector('.nav-dropdown');
     const trigger = item.querySelector('.nav-link-btn');
-    if (!trigger) return;
-    if (dropdown) {
+
+    if (dropdown && trigger) {
       trigger.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (isMobile()) {
+        if (window.innerWidth <= 1180) {
+          e.preventDefault();
           const isOpen = item.classList.toggle('open');
-          trigger.setAttribute('aria-expanded', String(isOpen));
+          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
       });
-    } else {
+    } else if (trigger) {
       trigger.addEventListener('click', () => {
-        if (isMobile()) closeDrawer();
+        if (window.innerWidth <= 1180) closeDrawer();
       });
     }
   });
 
-  document.querySelectorAll('.nav-sub-item').forEach((sub) => {
-    const subTrigger = sub.querySelector(':scope > .dropdown-item-link');
-    if (!subTrigger) return;
+  navDrawer.querySelectorAll('.nav-sub-item > .dropdown-item-link').forEach((subTrigger) => {
     subTrigger.addEventListener('click', (e) => {
-      if (subTrigger.getAttribute('href') === '#') {
+      if (window.innerWidth <= 1180) {
         e.preventDefault();
-      }
-      if (isMobile()) {
-        const isOpen = sub.classList.toggle('open');
-        subTrigger.setAttribute('aria-expanded', String(isOpen));
+        e.stopPropagation();
+        const subItem = subTrigger.closest('.nav-sub-item');
+        if (subItem) {
+          const isOpen = subItem.classList.toggle('open');
+          subTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
       }
     });
   });
 
-  drawer.querySelectorAll('.dropdown-item-link').forEach((link) => {
-    if (link.getAttribute('href') === '#') return;
+  navDrawer.querySelectorAll('.dropdown-item-link').forEach((link) => {
+    if (link.parentElement && link.parentElement.classList.contains('nav-sub-item')) return;
     link.addEventListener('click', () => {
-      if (isMobile()) closeDrawer();
+      if (window.innerWidth <= 1180) closeDrawer();
     });
   });
 }
 
-/* 3. FULL-WIDTH HERO SLIDER (Crossfade + Slow Zoom + Swipe) */
-function initFullHero() {
-  const hero = document.getElementById('civilFullHero');
-  if (!hero) return;
-
-  const slides = Array.from(hero.querySelectorAll('.civil-hero-slide'));
-  const dots = Array.from(hero.querySelectorAll('.civil-hero-dot'));
-  const prevBtn = hero.querySelector('.civil-hero-arrow.prev');
-  const nextBtn = hero.querySelector('.civil-hero-arrow.next');
-  const titleEl = document.getElementById('civilHeroTitle');
-  const counterEl = document.getElementById('civilHeroCounter');
-
-  if (!slides.length) return;
-
-  let index = 0;
-  let timer = null;
-  const delay = 5500;
-
-  function go(nextIdx) {
-    index = (nextIdx + slides.length) % slides.length;
-    slides.forEach((s, i) => {
-      s.classList.toggle('active', i === index);
-      s.setAttribute('aria-hidden', i === index ? 'false' : 'true');
-    });
-    dots.forEach((d, i) => {
-      d.classList.toggle('active', i === index);
-      d.setAttribute('aria-current', i === index ? 'true' : 'false');
-    });
-    const caption = slides[index].getAttribute('data-caption') || '';
-    if (titleEl && caption) titleEl.textContent = caption;
-    if (counterEl) {
-      const cur = String(index + 1).padStart(2, '0');
-      const tot = String(slides.length).padStart(2, '0');
-      counterEl.textContent = `${cur} / ${tot}`;
-    }
-  }
-
-  function startAuto() {
-    stopAuto();
-    if (!prefersReducedMotion) {
-      timer = setInterval(() => go(index + 1), delay);
-    }
-  }
-
-  function stopAuto() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', () => { go(index - 1); startAuto(); });
-  if (nextBtn) nextBtn.addEventListener('click', () => { go(index + 1); startAuto(); });
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => { go(i); startAuto(); });
-  });
-
-  hero.addEventListener('mouseenter', stopAuto);
-  hero.addEventListener('mouseleave', startAuto);
-  hero.addEventListener('focusin', stopAuto);
-  hero.addEventListener('focusout', startAuto);
-
-  hero.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { go(index - 1); startAuto(); }
-    if (e.key === 'ArrowRight') { go(index + 1); startAuto(); }
-  });
-
-  let startX = 0;
-  hero.addEventListener('touchstart', (e) => {
-    startX = e.changedTouches[0].screenX;
-    stopAuto();
-  }, { passive: true });
-  hero.addEventListener('touchend', (e) => {
-    const endX = e.changedTouches[0].screenX;
-    if (startX - endX > 45) go(index + 1);
-    else if (endX - startX > 45) go(index - 1);
-    startAuto();
-  }, { passive: true });
-
-  go(0);
-  startAuto();
-}
-
-/* 4. BACK-TO-TOP BUTTON */
+/* ==========================================================================
+   6. BACK TO TOP BUTTON
+   ========================================================================== */
 function initBackToTop() {
   const btn = document.querySelector('.back-to-top-btn');
   if (!btn) return;
+
   window.addEventListener('scroll', () => {
     btn.classList.toggle('visible', window.scrollY > 350);
   }, { passive: true });
+
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   });
 }
 
-/* 5. ACCESSIBILITY CONTROLS */
+/* ==========================================================================
+   7. ACCESSIBILITY FONT SCALE & CONTRAST CONTROLS
+   ========================================================================== */
 function initAccessibility() {
   const fontInc = document.getElementById('fontIncrease');
   const fontDec = document.getElementById('fontDecrease');
@@ -276,118 +383,9 @@ function initAccessibility() {
   if (contrastToggle) contrastToggle.addEventListener('click', () => applyContrast(!document.body.classList.contains('contrast-high')));
 }
 
-/* 6. SCROLL PROGRESS BAR */
-function initScrollProgress() {
-  const bar = document.createElement('div');
-  bar.className = 'scroll-progress';
-  document.body.appendChild(bar);
-  const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-}
-
-/* 7. SAFE SCROLL REVEAL (Never hides content if JS fails) */
-function initReveal() {
-  const items = Array.from(document.querySelectorAll('.reveal, .civil-content > .card'));
-  if (!items.length) return;
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  items.forEach((el) => {
-    el.classList.add('reveal');
-    if (!el.dataset.delay && el.closest('.row')) {
-      const siblings = Array.from(el.parentElement.children);
-      const pos = siblings.indexOf(el);
-      if (pos > 0 && pos < 6) el.dataset.delay = String(pos * 80);
-    }
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
-      el.classList.add('is-visible');
-    }
-  });
-
-  document.documentElement.classList.add('civil-motion-ready');
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        el.style.transitionDelay = (el.dataset.delay || 0) + 'ms';
-        el.classList.add('is-visible');
-        observer.unobserve(el);
-      });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-  );
-
-  items.forEach((el) => {
-    if (!el.classList.contains('is-visible')) observer.observe(el);
-  });
-}
-
-/* 8. ANIMATED COUNTERS (Existing figures only) */
-function initCounters() {
-  const counters = Array.from(document.querySelectorAll('[data-counter]'));
-  if (!counters.length) return;
-
-  function finish(el) {
-    const target = parseFloat(el.getAttribute('data-counter')) || 0;
-    const prefix = el.getAttribute('data-prefix') || '';
-    const suffix = el.getAttribute('data-suffix') || '';
-    const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    el.textContent = prefix + (decimals ? target.toFixed(decimals) : String(Math.round(target))) + suffix;
-  }
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    counters.forEach(finish);
-    return;
-  }
-
-  function animate(el) {
-    if (el.dataset.counted) return;
-    el.dataset.counted = '1';
-    const target = parseFloat(el.getAttribute('data-counter')) || 0;
-    const prefix = el.getAttribute('data-prefix') || '';
-    const suffix = el.getAttribute('data-suffix') || '';
-    const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    const startVal = parseFloat(el.getAttribute('data-start') || '0');
-    const duration = 1400;
-    const startTime = performance.now();
-
-    function step(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const val = startVal + (target - startVal) * ease;
-      el.textContent = prefix + (decimals ? val.toFixed(decimals) : String(Math.round(val))) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-      else finish(el);
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        animate(entry.target);
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.25 }
-  );
-
-  counters.forEach((el) => observer.observe(el));
-}
-
-/* 9. ANNOUNCEMENTS AUTO-SCROLL */
+/* ==========================================================================
+   8. NOTICE BOARD AUTO-SCROLL & WELCOME POPUP
+   ========================================================================== */
 function initNoticeScroll() {
   const box = document.querySelector('.notice-scroll');
   if (!box || prefersReducedMotion) return;
@@ -409,3 +407,104 @@ function initNoticeScroll() {
     box.scrollTop = position;
   }, 50);
 }
+
+function initWelcomePopup() {
+  const popup = document.getElementById('welcomePopup');
+  if (!popup || !window.bootstrap) return;
+  try {
+    if (sessionStorage.getItem('welcomePopupSeen')) return;
+    sessionStorage.setItem('welcomePopupSeen', '1');
+  } catch (e) { /* storage blocked */ }
+  setTimeout(() => bootstrap.Modal.getOrCreateInstance(popup).show(), 800);
+}
+
+/* ==========================================================================
+   9. SMOOTH PAGE TRANSITIONS
+   ========================================================================== */
+function initPageTransitions() {
+  if (prefersReducedMotion) return;
+  const content = document.querySelector('.main-layout-grid, .page-article, main.container');
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') ||
+      href.startsWith('javascript:') || link.target === '_blank' || link.hasAttribute('download')) {
+      return;
+    }
+    try {
+      const targetUrl = new URL(link.href, window.location.href);
+      if (targetUrl.origin !== window.location.origin) return;
+      if (targetUrl.pathname === window.location.pathname && targetUrl.hash) return;
+    } catch (_) { return; }
+
+    if (document.startViewTransition) return;
+
+    e.preventDefault();
+    if (content) content.classList.add('page-transitioning');
+    setTimeout(() => { window.location.href = href; }, 180);
+  });
+}
+
+/* ==========================================================================
+   10. REUSABLE DIRECTORY ACCORDION & SEARCH HELPERS (window.PCCOE_UI)
+   ========================================================================== */
+window.PCCOE_UI = {
+  bindAccordion(containerSelector, expandBtnSelector, collapseBtnSelector) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+
+    container.addEventListener('click', (e) => {
+      const btn = e.target.closest('.faculty-accordion-header');
+      if (!btn || btn.dataset.accordionBound) return;
+      const item = btn.closest('.faculty-accordion-item');
+      if (!item) return;
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    const expandBtn = expandBtnSelector ? document.querySelector(expandBtnSelector) : null;
+    const collapseBtn = collapseBtnSelector ? document.querySelector(collapseBtnSelector) : null;
+
+    if (expandBtn) {
+      expandBtn.addEventListener('click', () => {
+        container.querySelectorAll('.faculty-accordion-item').forEach((item) => {
+          item.classList.add('open');
+          const btn = item.querySelector('.faculty-accordion-header');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        });
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', () => {
+        container.querySelectorAll('.faculty-accordion-item').forEach((item) => {
+          item.classList.remove('open');
+          const btn = item.querySelector('.faculty-accordion-header');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  },
+
+  bindSearchFilter({ inputSelector, itemSelector, emptySelector, countSelector, totalLabel = 'Items' }) {
+    const input = document.querySelector(inputSelector);
+    if (!input) return;
+    const items = Array.from(document.querySelectorAll(itemSelector));
+    const emptyEl = emptySelector ? document.querySelector(emptySelector) : null;
+    const countEl = countSelector ? document.querySelector(countSelector) : null;
+
+    input.addEventListener('input', () => {
+      const q = input.value.toLowerCase().trim();
+      let visible = 0;
+      items.forEach((el) => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      if (countEl) countEl.innerHTML = `Showing <span class="text-primary fw-bold">${visible}</span> of ${items.length} ${totalLabel}`;
+    });
+  }
+};

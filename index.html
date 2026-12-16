@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
   <title>Civil Engineering at PCCOE | NBA &amp; NAAC A-Grade Institute</title>
-  <meta name="description" content="Explore Civil Engineering at PCCOE, Pune — NBA &amp; NAAC A-grade, autonomous programs, cutting-edge labs, research and placement support.">
-  <meta name="theme-color" content="#073860">
+  <meta name="description" content="Department of Civil Engineering, Pimpri Chinchwad College of Engineering (PCCOE), Pune. Course started in Academic Year 2012-13.">
+  <meta name="theme-color" content="#035a91">
   <link rel="icon" type="image/webp" href="assets/images/PCCOE_icon.webp">
 
   <!-- Fonts and icons -->
@@ -14,641 +15,708 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- Bootstrap 5 -->
+  <!-- Bootstrap 5 (stored in assets/vendor) -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
 
-  <!-- Site styles -->
+  <!-- Shared Design System & Component Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body class="page-index">
-<div id="site-header"></div>
 
-<!-- ===== PAGE CONTENT START ===== -->
-<main id="main-content">
-  <h1 class="visually-hidden">Department of Civil Engineering, Pimpri Chinchwad College of Engineering (PCCOE), Pune</h1>
+  <!-- Shared Site Header & Navigation -->
+  <div data-pccoe-header></div>
 
-  <!-- 1. FULL-WIDTH HERO SLIDER -->
-  <section class="civil-full-hero" id="civilFullHero" tabindex="0" aria-label="Department Highlights Photo Slider">
-    <div class="civil-hero-track">
-      <div class="civil-hero-slide active" data-caption="Welcome to Civil Engineering Department" aria-hidden="false">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/civl_dept_main_img.webp" alt="" aria-hidden="true">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/civl_dept_main_img.webp" alt="Welcome to Civil Engineering Department, PCCOE">
+  <!-- Spotlight Breaking Updates Ticker -->
+  <div class="container spotlight-container">
+    <div class="spotlight-wrapper" aria-label="Department Spotlight Announcements">
+      <div class="spotlight-badge">
+        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Spotlight
       </div>
-      <div class="civil-hero-slide" data-caption="NBA Accredited Program (UG &amp; PG)" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/nba-tier-1.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/nba-tier-1.webp" alt="NBA Accredited Civil Engineering Department" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="Higher Studies Achievement of Batch 2025-26" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/higher-studies-achievement-of-batch-2025-26.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/higher-studies-achievement-of-batch-2025-26.webp" alt="Higher Studies Achievement of Batch 2025-26" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="World Water Day Celebration at PCCoE Civil, 17th March 2026" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/World-Water-Day-2026.jpeg" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/World-Water-Day-2026.jpeg" alt="World Water Day Celebration at PCCoE Civil, 17th March 2026" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="Hands-on Training for Water Supply Engineering Lab" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/1 PCCOE Civil Hands on Training Program Photo.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/1 PCCOE Civil Hands on Training Program Photo.webp" alt="Hands-on Training for Experiments of Water Supply Engineering Lab" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="Five Day FDP: Pedagogical Innovations in Engineering Education" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/2 PCCOE Civil FDP Photo.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/2 PCCOE Civil FDP Photo.webp" alt="Five Day FDP at Civil Engineering Department, PCCOE" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="'माझी वसुंधरा' स्पर्धेत 'पीसीसीओई' प्रथम" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/competition.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/competition.webp" alt="PCCOE First Prize in Majhi Vasundhara Competition" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="Civil Faculty with Director and QA Team" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/teachers.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/teachers.webp" alt="Civil Faculty with Director and QA Team" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="Industrial Visit of TY B.Tech Civil Students to ATAL Tunnel, Rohtang" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/atal-tunnel.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/atal-tunnel.webp" alt="Industrial Visit to ATAL Tunnel, Rohtang" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="S.Y. B.Tech Civil Students Mastering the Art of Surveying" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/art-of-surveying.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/art-of-surveying.webp" alt="S.Y. B.Tech Civil Students Field Surveying Practical" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="Building Tomorrow: PCCOE Civil Engineering at CONSTRO 2024" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/constro-2024-1.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/constro-2024-1.webp" alt="PCCOE Civil Engineering at CONSTRO 2024" loading="lazy">
-      </div>
-      <div class="civil-hero-slide" data-caption="MoU With UltraTech Cement" aria-hidden="true">
-        <img class="civil-hero-bg" src="assets/images/carousel_new/MOUWithUltraTech.webp" alt="" aria-hidden="true" loading="lazy">
-        <img class="civil-hero-fg" src="assets/images/carousel_new/MOUWithUltraTech.webp" alt="MoU With UltraTech Cement" loading="lazy">
-      </div>
-    </div>
+      <div class="spotlight-ticker-viewport">
+        <div class="spotlight-marquee">
+          <div class="ticker-item">
+            <span class="ticker-tag"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+            <a href="https://i-mace.pccoepune.com/" target="_blank" rel="noopener noreferrer">5th International Conference on Innovations in Mechanical and Civil Engineering (i-MACE 2027) on 22nd &amp; 23rd Jan 2027</a>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-tag"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+            <a href="assets/pdf/Sustainability-in-Engineering-Advancing-SDGs-through-Innovation-and-Green-Technologies.pdf" target="_blank" rel="noopener noreferrer">One Week Online FDP: Sustainability in Engineering: Advancing SDGs through Innovation and Green Technologies</a>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-tag"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+            <a href="assets/images/carousel_new/kviff-2025-02.jpg" target="_blank" rel="noopener noreferrer">Jaldindi Pratishthan Kirloskar Vasundhara International Film Festival (KVIFF) 2025</a>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-tag"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <a href="assets/images/carousel_new/workshop-AI-in-civil-engineering-3-july-2025.jpeg" target="_blank" rel="noopener noreferrer">One-Day Workshop on "AI in Civil Engineering" (3rd July 2025)</a>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-tag"><i class="fa-solid fa-recycle" aria-hidden="true"></i></span>
+            <a href="assets/pdf/Circular-Economy-for-Sustainable-Development.pdf" target="_blank" rel="noopener noreferrer">One Day All India Seminar: "Circular Economy for Sustainable Development"</a>
+          </div>
 
-    <div class="civil-hero-scrim" aria-hidden="true"></div>
-    <div class="civil-hero-overlay">
-      <div class="container">
-        <span class="civil-hero-eyebrow"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i> Department of Civil Engineering</span>
-        <h2 class="civil-hero-title" id="civilHeroTitle">Welcome to Civil Engineering Department</h2>
-        <div class="civil-hero-meta">
-          <span class="civil-hero-counter" id="civilHeroCounter">01 / 12</span>
-          <span>Pimpri Chinchwad College of Engineering (PCCOE), Pune</span>
-        </div>
-      </div>
-    </div>
-
-    <button type="button" class="civil-hero-arrow prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button type="button" class="civil-hero-arrow next" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-
-    <div class="civil-hero-dots" role="tablist" aria-label="Hero slide pagination">
-      <button type="button" class="civil-hero-dot active" aria-label="Slide 1: Welcome to Civil Engineering Department" aria-current="true"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 2: NBA Accredited Program" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 3: Higher Studies Achievement" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 4: World Water Day 2026" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 5: Water Supply Engineering Lab Training" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 6: Five Day FDP" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 7: Majhi Vasundhara First Prize" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 8: Civil Faculty with Director and QA Team" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 9: Industrial Visit to ATAL Tunnel" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 10: Field Surveying Practical" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 11: CONSTRO 2024" aria-current="false"></button>
-      <button type="button" class="civil-hero-dot" aria-label="Slide 12: MoU With UltraTech Cement" aria-current="false"></button>
-    </div>
-  </section>
-
-  <!-- 2. SPOTLIGHT TICKER -->
-  <div class="spotlight-container">
-    <div class="container">
-      <div class="spotlight-wrapper" aria-label="Department Spotlight Announcements">
-        <div class="spotlight-badge">
-          <i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Spotlight
-        </div>
-        <div class="spotlight-ticker-viewport">
-          <div class="spotlight-marquee">
-            <div class="ticker-item"><a href="https://i-mace.pccoepune.com/" target="_blank" rel="noopener noreferrer">5th International Conference on Innovations in Mechanical and Civil Engineering (i-MACE 2027) on 22nd &amp; 23rd Jan 2027</a></div>
-            <div class="ticker-item"><a href="assets/pdf/Sustainability-in-Engineering-Advancing-SDGs-through-Innovation-and-Green-Technologies.pdf" target="_blank" rel="noopener noreferrer">One Week Online FDP: Sustainability in Engineering: Advancing SDGs through Innovation and Green Technologies</a></div>
-            <div class="ticker-item"><a href="assets/images/carousel_new/kviff-2025-02.jpg" target="_blank" rel="noopener noreferrer">Jaldindi Pratishthan Kirloskar Vasundhara International Film Festival (KVIFF) 2025</a></div>
-            <div class="ticker-item"><a href="assets/images/carousel_new/workshop-AI-in-civil-engineering-3-july-2025.jpeg" target="_blank" rel="noopener noreferrer">One-Day Workshop on "AI in Civil Engineering" (3rd July 2025)</a></div>
-            <div class="ticker-item"><a href="assets/pdf/Circular-Economy-for-Sustainable-Development.pdf" target="_blank" rel="noopener noreferrer">One Day All India Seminar: "Circular Economy for Sustainable Development"</a></div>
-            <!-- Duplicate items for seamless marquee loop -->
-            <div class="ticker-item" aria-hidden="true"><a href="https://i-mace.pccoepune.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">5th International Conference on Innovations in Mechanical and Civil Engineering (i-MACE 2027) on 22nd &amp; 23rd Jan 2027</a></div>
-            <div class="ticker-item" aria-hidden="true"><a href="assets/pdf/Sustainability-in-Engineering-Advancing-SDGs-through-Innovation-and-Green-Technologies.pdf" target="_blank" rel="noopener noreferrer" tabindex="-1">One Week Online FDP: Sustainability in Engineering: Advancing SDGs through Innovation and Green Technologies</a></div>
-            <div class="ticker-item" aria-hidden="true"><a href="assets/images/carousel_new/kviff-2025-02.jpg" target="_blank" rel="noopener noreferrer" tabindex="-1">Jaldindi Pratishthan Kirloskar Vasundhara International Film Festival (KVIFF) 2025</a></div>
-            <div class="ticker-item" aria-hidden="true"><a href="assets/images/carousel_new/workshop-AI-in-civil-engineering-3-july-2025.jpeg" target="_blank" rel="noopener noreferrer" tabindex="-1">One-Day Workshop on "AI in Civil Engineering" (3rd July 2025)</a></div>
-            <div class="ticker-item" aria-hidden="true"><a href="assets/pdf/Circular-Economy-for-Sustainable-Development.pdf" target="_blank" rel="noopener noreferrer" tabindex="-1">One Day All India Seminar: "Circular Economy for Sustainable Development"</a></div>
+          <!-- Seamless loop duplicate -->
+          <div class="ticker-item" aria-hidden="true">
+            <span class="ticker-tag"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+            <a href="https://i-mace.pccoepune.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">5th International Conference on Innovations in Mechanical and Civil Engineering (i-MACE 2027) on 22nd &amp; 23rd Jan 2027</a>
+          </div>
+          <div class="ticker-item" aria-hidden="true">
+            <span class="ticker-tag"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+            <a href="assets/pdf/Sustainability-in-Engineering-Advancing-SDGs-through-Innovation-and-Green-Technologies.pdf" target="_blank" rel="noopener noreferrer" tabindex="-1">One Week Online FDP: Sustainability in Engineering: Advancing SDGs through Innovation and Green Technologies</a>
+          </div>
+          <div class="ticker-item" aria-hidden="true">
+            <span class="ticker-tag"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+            <a href="assets/images/carousel_new/kviff-2025-02.jpg" target="_blank" rel="noopener noreferrer" tabindex="-1">Jaldindi Pratishthan Kirloskar Vasundhara International Film Festival (KVIFF) 2025</a>
+          </div>
+          <div class="ticker-item" aria-hidden="true">
+            <span class="ticker-tag"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <a href="assets/images/carousel_new/workshop-AI-in-civil-engineering-3-july-2025.jpeg" target="_blank" rel="noopener noreferrer" tabindex="-1">One-Day Workshop on "AI in Civil Engineering" (3rd July 2025)</a>
+          </div>
+          <div class="ticker-item" aria-hidden="true">
+            <span class="ticker-tag"><i class="fa-solid fa-recycle" aria-hidden="true"></i></span>
+            <a href="assets/pdf/Circular-Economy-for-Sustainable-Development.pdf" target="_blank" rel="noopener noreferrer" tabindex="-1">One Day All India Seminar: "Circular Economy for Sustainable Development"</a>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. KEY DEPARTMENT FIGURES + ANNOUNCEMENTS BOARD -->
-  <section class="section-block py-4 py-lg-5" aria-label="Department key figures and announcements">
-    <div class="container">
-      <div class="row g-4 align-items-stretch">
-
-        <div class="col-lg-7 reveal">
-          <div class="h-100 d-flex flex-column justify-content-between">
-            <div>
-              <span class="section-eyebrow">DEPARTMENT MILESTONES</span>
-              <h2 class="section-heading">Established in <span data-counter="2012" data-start="2000">2012</span></h2>
-              <p class="lead-text mb-3">
-                Civil engineering, a cornerstone of modern infrastructure development, was introduced as a discipline at PCCOE, Nigdi, from Academic Year 2012-13 with a commitment to Ethical, Sustainable and Value-added quality education.
-              </p>
-            </div>
-            <div class="row g-3 civil-kpi-strip">
-              <div class="col-sm-6 reveal" data-delay="0">
-                <div class="civil-kpi-card">
-                  <div class="civil-kpi-icon"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i></div>
-                  <div>
-                    <div class="civil-kpi-value"><span data-counter="60">60</span> / <span data-counter="18">18</span></div>
-                    <div class="civil-kpi-label">UG (B.Tech) / PG (M.Tech) Intake</div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 reveal" data-delay="80">
-                <div class="civil-kpi-card accent-gold">
-                  <div class="civil-kpi-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
-                  <div>
-                    <div class="civil-kpi-value" data-counter="13">13</div>
-                    <div class="civil-kpi-label">State-of-the-Art Laboratories</div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 reveal" data-delay="160">
-                <div class="civil-kpi-card accent-sky">
-                  <div class="civil-kpi-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
-                  <div>
-                    <div class="civil-kpi-value" data-counter="14" data-suffix="+">14+</div>
-                    <div class="civil-kpi-label">Industry MoUs</div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6 reveal" data-delay="240">
-                <div class="civil-kpi-card accent-gold">
-                  <div class="civil-kpi-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
-                  <div>
-                    <div class="civil-kpi-value" data-counter="3">3</div>
-                    <div class="civil-kpi-label">Centres of Excellence</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+  <!-- Broad Showcase Slider (Full Width, 12 High-Resolution Slides) -->
+  <section class="broad-hero-section" aria-label="Department Photo Gallery and Banners">
+    <div class="broad-slider-container">
+      <div class="hero-slider">
+        <div class="slide-item active" data-caption="Welcome to Civil Engineering Department">
+          <img src="assets/images/carousel_new/civl_dept_main_img.webp" alt="" aria-hidden="true" class="broad-slide-bg">
+          <img src="assets/images/carousel_new/civl_dept_main_img.webp" alt="Welcome to Civil Engineering Department, PCCOE" class="broad-slide-img contain-preserve">
         </div>
-
-        <!-- Announcements Board -->
-        <div class="col-lg-5 reveal" data-delay="150">
-          <div class="notice-board h-100">
-            <div class="notice-board-head">
-              <h2><i class="fa-solid fa-bell" aria-hidden="true"></i> ANNOUNCEMENTS</h2>
-              <a href="workshops.html" class="notice-all">Events <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <div class="notice-board-sub">LATEST NEWS &amp; UPDATES</div>
-            <div class="notice-scroll" tabindex="0" aria-label="Announcements (scrolls automatically, pauses on hover)">
-              <ul class="notice-list">
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="https://i-mace.pccoepune.com/" target="_blank" rel="noopener noreferrer">5th International Conference on Innovations in Mechanical and Civil Engineering (i-MACE 2027) on 22nd and 23rd January 2027</a>
-                    <span class="notice-badge-new">NEW</span>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/pdf/Sustainability-in-Engineering-Advancing-SDGs-through-Innovation-and-Green-Technologies.pdf" target="_blank" rel="noopener noreferrer">One Week Online Faculty Development Program (FDP) on the theme: "Sustainability in Engineering: Advancing SDGs through Innovation and Green Technologies"</a>
-                    <span class="notice-badge-new">NEW</span>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/images/carousel_new/kviff-2025-02.jpg" target="_blank" rel="noopener noreferrer">Jaldindi Pratishthan Kirloskar Vasundhara International Film Festival (KVIFF) 2025</a>
-                    <span class="notice-badge-new">NEW</span>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/images/carousel_new/workshop-AI-in-civil-engineering-3-july-2025.jpeg" target="_blank" rel="noopener noreferrer">One-Day Workshop titled "AI in Civil Engineering" held on 3rd July 2025 as part of the AI Year 2025–26 celebrations.</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    Mrs. Shilpa S Motegaonkar, Associate Professor in Civil Engineering Department, PCCoE, has successfully defended her Doctoral Thesis titled “Effect of Climate Change on Spatiotemporal Distribution of Indian Summer Monsoon Rainfall on Homogenous Monsoon Regions of India” on 16.06.2025.
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    Mr. Swapnil Deepak Kurhade, Assistant Professor in Civil Engineering Department, PCCoE, has successfully defended his Doctoral Thesis titled “Experimental Investigation and Prediction of Mechanical Properties of Fly Ash Based Geopolymer Concrete Using ANN” on 08.04.2025.
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/images/carousel_new/flyer-hands-on-sessions-on-MATLAB.JPG" target="_blank" rel="noopener noreferrer">Advanced Hands-on Workshop on MATLAB, Structural Dynamics, Civil 3D, and AI Tools for Researchers</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/pdf/Circular-Economy-for-Sustainable-Development.pdf" target="_blank" rel="noopener noreferrer">ONE DAY ALL INDIA SEMINAR “Circular Economy for Sustainable Development”</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/pdf/fdp.pdf" target="_blank" rel="noopener noreferrer">PCCOE FDP Pedagogical Innovations in Engineering Education: Integrating Autonomy, NEP and OBE</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/images/Flyer-001.webp" target="_blank" rel="noopener noreferrer">A 5-day Virtual Workshop on “Introduction to optimization techniques using MATLAB and other tools” (15th–19th January 2024)</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    Dr. Banne Shailendra Pandurang, Assistant Professor in Civil Engineering Department, PCCoE, successfully defended his Doctoral Thesis on “Experimental Investigation of Laterite Soil with Biopolymers and Development of Prediction Models for Stabilized Soil using Artificial Neural Network” on 18th Dec. 2023.
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/pdf/PCCOE-CE-HEICC-2Day-Workshop.pdf" target="_blank" rel="noopener noreferrer">A 2-Day Workshop on Hydrological Extremes: Implications of Climate Change</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/images/SY MTE TT.webp" target="_blank" rel="noopener noreferrer">SY MTE TimeTable</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/pdf/timetable/Time Table SY B.Tech Re-ETE Sem-IV April-May 2022-23.pdf" target="_blank" rel="noopener noreferrer">Re-END Term Examination Timetable S.Y. B.Tech</a>
-                  </div>
-                </li>
-                <li class="notice-item">
-                  <i class="fa-solid fa-circle-chevron-right notice-icon" aria-hidden="true"></i>
-                  <div class="notice-text">
-                    <a href="assets/images/carousel_new/Kalpataru Poster Clickable.pdf" target="_blank" rel="noopener noreferrer">Kalpataru Scholarship</a>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <div class="slide-item" data-caption="NBA Accredited Program (UG &amp; PG)">
+          <img src="assets/images/carousel_new/nba-tier-1.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/nba-tier-1.webp" alt="NBA Accredited Civil Engineering Department" class="broad-slide-img contain-preserve" loading="lazy">
         </div>
+        <div class="slide-item" data-caption="Higher Studies Achievement of Batch 2025-26">
+          <img src="assets/images/carousel_new/higher-studies-achievement-of-batch-2025-26.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/higher-studies-achievement-of-batch-2025-26.webp" alt="Higher Studies Achievement of Batch 2025-26" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="World Water Day Celebration at PCCoE Civil, 17th March 2026">
+          <img src="assets/images/carousel_new/World-Water-Day-2026.jpeg" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/World-Water-Day-2026.jpeg" alt="World Water Day Celebration at PCCoE Civil, 17th March 2026" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="Hands-on Training for Water Supply Engineering Lab">
+          <img src="assets/images/carousel_new/1 PCCOE Civil Hands on Training Program Photo.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/1 PCCOE Civil Hands on Training Program Photo.webp" alt="Hands-on Training for Experiments of Water Supply Engineering Lab" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="Five Day FDP: Pedagogical Innovations in Engineering Education">
+          <img src="assets/images/carousel_new/2 PCCOE Civil FDP Photo.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/2 PCCOE Civil FDP Photo.webp" alt="Five Day FDP at Civil Engineering Department, PCCOE" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="'माझी वसुंधरा' स्पर्धेत 'पीसीसीओई' प्रथम">
+          <img src="assets/images/carousel_new/competition.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/competition.webp" alt="PCCOE First Prize in Majhi Vasundhara Competition" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="Civil Faculty with Director and QA Team">
+          <img src="assets/images/carousel_new/teachers.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/teachers.webp" alt="Civil Faculty with Director and QA Team" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="Industrial Visit of TY B.Tech Civil Students to ATAL Tunnel, Rohtang">
+          <img src="assets/images/carousel_new/atal-tunnel.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/atal-tunnel.webp" alt="Industrial Visit to ATAL Tunnel, Rohtang" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="S.Y. B.Tech Civil Students Mastering the Art of Surveying">
+          <img src="assets/images/carousel_new/art-of-surveying.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/art-of-surveying.webp" alt="S.Y. B.Tech Civil Students Field Surveying Practical" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="Building Tomorrow: PCCOE Civil Engineering at CONSTRO 2024">
+          <img src="assets/images/carousel_new/constro-2024-1.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/constro-2024-1.webp" alt="PCCOE Civil Engineering at CONSTRO 2024" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+        <div class="slide-item" data-caption="MoU With UltraTech Cement">
+          <img src="assets/images/carousel_new/MOUWithUltraTech.webp" alt="" aria-hidden="true" class="broad-slide-bg" loading="lazy">
+          <img src="assets/images/carousel_new/MOUWithUltraTech.webp" alt="MoU With UltraTech Cement" class="broad-slide-img contain-preserve" loading="lazy">
+        </div>
+      </div>
 
+      <button type="button" class="slider-arrow-btn prev" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="slider-arrow-btn next" aria-label="Next Slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+
+      <div class="broad-slider-dots">
+        <button type="button" class="indicator-dot active" aria-label="Welcome to Civil Engineering Department"></button>
+        <button type="button" class="indicator-dot" aria-label="NBA Accredited Program"></button>
+        <button type="button" class="indicator-dot" aria-label="Higher Studies Achievement"></button>
+        <button type="button" class="indicator-dot" aria-label="World Water Day 2026"></button>
+        <button type="button" class="indicator-dot" aria-label="Hands-on Training for Water Supply Lab"></button>
+        <button type="button" class="indicator-dot" aria-label="Five Day FDP"></button>
+        <button type="button" class="indicator-dot" aria-label="Majhi Vasundhara First Prize"></button>
+        <button type="button" class="indicator-dot" aria-label="Civil Faculty with Director and QA Team"></button>
+        <button type="button" class="indicator-dot" aria-label="Industrial Visit to ATAL Tunnel"></button>
+        <button type="button" class="indicator-dot" aria-label="Art of Surveying"></button>
+        <button type="button" class="indicator-dot" aria-label="CONSTRO 2024"></button>
+        <button type="button" class="indicator-dot" aria-label="MoU With UltraTech Cement"></button>
       </div>
     </div>
   </section>
 
-  <!-- 4. WELCOME & VISION / MISSION -->
-  <section class="section-block bg-soft" id="about-us">
-    <div class="container">
-      <div class="row g-4 g-lg-5 align-items-start">
-        <div class="col-lg-12 reveal">
-          <div class="section-title text-start">
-            <span class="section-eyebrow">ABOUT THE DEPARTMENT</span>
-            <h2 class="section-heading">Welcome to Department of Civil Engineering</h2>
+  <!-- Key Metrics Counter Section (Existing Civil Figures) -->
+  <section class="container metrics-section my-4" aria-label="Department Statistics">
+    <div class="row g-3 metrics-grid">
+      <div class="col-6 col-lg-3">
+        <div class="metric-card accent-red h-100">
+          <div class="metric-icon-box"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+          <div>
+            <div class="metric-number" data-target="2012" data-start="2000">2012</div>
+            <div class="metric-label">Year Established</div>
           </div>
-          <div class="row g-4">
-            <div class="col-lg-7">
-              <p class="lead-text">
-                <strong>Civil engineering</strong>, a cornerstone of modern infrastructure development, was introduced as a discipline at PCCOE, Nigdi, from Academic Year 2012-13. With a steadfast commitment to offer exemplarily Ethical, Sustainable and Value added quality education with academic excellence, the department has continually evolved to meet the dynamic demands of the Construction Industry. Committed to shaping versatile professionals, the department proudly offers a comprehensive NBA accredited (UG and PG): Bachelor's Degree program in Civil Engineering with intake of 60 and an M.Tech. program in Construction Management, catering to 18 aspiring professionals. We have PhD-Civil research Centre also. Since 2020 we are Autonomous Institute.
-              </p>
-              <p>
-                Our state-of-the-art facilities include meticulously equipped 13 laboratories covering essential domains such as Construction Management, Structural Design, Water Resources and Environmental Engineering, and Geotechnical-Transportation Engineering. From hands-on training to cutting-edge research opportunities, we provide an immersive learning environment that empowers our undergraduate (UG) and postgraduate (PG) students to excel and innovate in the field of civil engineering. The department has 14+ MoU with different Industries along with centre of excellence for: 3D Concrete printing Lab and Transportation Lab.
-              </p>
-              <p class="mb-0">
-                With qualified and experienced faculty from all the core domains of Civil Engineering we excel in <strong>academics, research and development</strong> and <strong>industry institute interactions</strong> for further development of our students in all the areas like <strong>Knowledge-Skill-Attitude</strong>. As a result of all this, we have Academic rank holders since first batch 2016 to last batch 2023 at SPPU level, good number of MPSC selections, private core company placements, higher study (ME/MTech/MS) and entrepreneurs.
-              </p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="metric-card h-100">
+          <div class="metric-icon-box"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
+          <div>
+            <div class="metric-number" data-target="13">13</div>
+            <div class="metric-label">Laboratories</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="metric-card accent-gold h-100">
+          <div class="metric-icon-box"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
+          <div>
+            <div class="metric-number" data-target="14" data-suffix="+">14+</div>
+            <div class="metric-label">Industry MoUs</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="metric-card accent-cyan h-100">
+          <div class="metric-icon-box"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
+          <div>
+            <div class="metric-number" data-target="3">3</div>
+            <div class="metric-label">Centres of Excellence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Homepage 2-Column Layout -->
+  <div class="container main-layout-grid py-3">
+    <div class="row g-4">
+
+      <!-- Left Sidebar -->
+      <aside class="col-lg-3 col-md-4 sidebar-wrapper" role="complementary" aria-label="Department Quick Links and Notices">
+
+        <!-- Department Portal Card -->
+        <div class="sidebar-card">
+          <div class="sidebar-header">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i> Department Portal
+          </div>
+          <ul class="sidebar-nav-list">
+            <li class="sidebar-nav-item active"><a href="index.html">Home <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="about.html">Overview <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="hod-desk.html">HOD Desk <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="faculty.html">Teaching Staff <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="ug-overview.html">UG Civil Engineering <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="mtech.html">PG (M.Tech CM) <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="phd-coordinator-desk.html">Ph.D. Research Centre <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="curriculum-syllabus.html">Curriculum / Syllabus <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="sig.html">SIG Groups <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="placements.html">Placements <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="ciesa.html">Student Club (CiESA) <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+            <li class="sidebar-nav-item"><a href="contact.html">Contact Us <i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+
+        <!-- Video Tour Card -->
+        <div class="sidebar-card">
+          <div class="sidebar-header accent">
+            <i class="fa-solid fa-video" aria-hidden="true"></i> Video Section
+          </div>
+          <div class="video-card-body">
+            <div class="video-player-container">
+              <iframe src="https://www.youtube.com/embed/-IK0mIhCpcs" title="Civil Engineering Department Walkthrough" loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <div class="col-lg-5">
-              <div class="row g-3">
-                <div class="col-12">
-                  <div class="vm-card">
-                    <div class="vm-card-head">
-                      <span class="vm-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
-                      <h3 class="vm-card-title">Vision</h3>
+            <h4 class="video-meta-title">Civil Department Walkthrough</h4>
+            <p class="video-meta-subtitle mb-2">Explore Department of Civil Engineering classrooms, 13 laboratories, and Centres of Excellence.</p>
+            <a href="https://youtu.be/-IK0mIhCpcs" target="_blank" rel="noopener noreferrer" class="small fw-bold"><i class="fa-brands fa-youtube text-danger me-1" aria-hidden="true"></i> Watch on YouTube</a>
+          </div>
+        </div>
+
+        <!-- Notices / News & Announcements -->
+        <div class="sidebar-card">
+          <div class="sidebar-header justify-content-between">
+            <span><i class="fa-solid fa-bell" aria-hidden="true"></i> ANNOUNCEMENTS</span>
+            <a href="workshops.html" class="small fw-bold" style="color: #fde047;">Events &rarr;</a>
+          </div>
+          <div class="px-3 py-2 bg-light border-bottom small fw-bold text-uppercase" style="color: var(--pccoe-navy);">
+            LATEST NEWS &amp; UPDATES
+          </div>
+          <div class="notice-feed notice-scroll" tabindex="0" aria-label="News and announcements">
+            <div class="notice-item">
+              <a href="https://i-mace.pccoepune.com/" target="_blank" rel="noopener noreferrer" class="notice-link">
+                <strong>5th International Conference on Innovations in Mechanical and Civil Engineering (i-MACE 2027)</strong> on 22nd and 23rd January 2027
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/pdf/Sustainability-in-Engineering-Advancing-SDGs-through-Innovation-and-Green-Technologies.pdf" target="_blank" rel="noopener noreferrer" class="notice-link">
+                One Week Online Faculty Development Program (FDP): "Sustainability in Engineering: Advancing SDGs through Innovation and Green Technologies"
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/images/carousel_new/kviff-2025-02.jpg" target="_blank" rel="noopener noreferrer" class="notice-link">
+                Jaldindi Pratishthan Kirloskar Vasundhara International Film Festival (KVIFF) 2025
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/images/carousel_new/workshop-AI-in-civil-engineering-3-july-2025.jpeg" target="_blank" rel="noopener noreferrer" class="notice-link">
+                One-Day Workshop titled "AI in Civil Engineering" held on 3rd July 2025 as part of the AI Year 2025–26 celebrations.
+              </a>
+            </div>
+            <div class="notice-item">
+              <div class="small" style="line-height: 1.45; color: var(--text-main);">
+                Mrs. Shilpa S Motegaonkar, Associate Professor in Civil Engineering Department, PCCoE, has successfully defended her Doctoral Thesis titled “Effect of Climate Change on Spatiotemporal Distribution of Indian Summer Monsoon Rainfall on Homogenous Monsoon Regions of India” on 16.06.2025.
+              </div>
+            </div>
+            <div class="notice-item">
+              <div class="small" style="line-height: 1.45; color: var(--text-main);">
+                Mr. Swapnil Deepak Kurhade, Assistant Professor in Civil Engineering Department, PCCoE, has successfully defended his Doctoral Thesis titled “Experimental Investigation and Prediction of Mechanical Properties of Fly Ash Based Geopolymer Concrete Using ANN” on 08.04.2025.
+              </div>
+            </div>
+            <div class="notice-item">
+              <a href="assets/images/carousel_new/flyer-hands-on-sessions-on-MATLAB.JPG" target="_blank" rel="noopener noreferrer" class="notice-link">
+                Advanced Hands-on Workshop on MATLAB, Structural Dynamics, Civil 3D, and AI Tools for Researchers
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/pdf/Circular-Economy-for-Sustainable-Development.pdf" target="_blank" rel="noopener noreferrer" class="notice-link">
+                ONE DAY ALL INDIA SEMINAR “Circular Economy for Sustainable Development”
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/pdf/fdp.pdf" target="_blank" rel="noopener noreferrer" class="notice-link">
+                PCCOE FDP Pedagogical Innovations in Engineering Education: Integrating Autonomy, NEP and OBE
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/images/Flyer-001.webp" target="_blank" rel="noopener noreferrer" class="notice-link">
+                A 5-day Virtual Workshop on “Introduction to optimization techniques using MATLAB and other tools” (15th–19th January 2024)
+              </a>
+            </div>
+            <div class="notice-item">
+              <div class="small" style="line-height: 1.45; color: var(--text-main);">
+                Dr. Banne Shailendra Pandurang, Assistant Professor in Civil Engineering Department, PCCoE, successfully defended his Doctoral Thesis on “Experimental Investigation of Laterite Soil with Biopolymers and Development of Prediction Models for Stabilized Soil using Artificial Neural Network” on 18th Dec. 2023.
+              </div>
+            </div>
+            <div class="notice-item">
+              <a href="assets/pdf/PCCOE-CE-HEICC-2Day-Workshop.pdf" target="_blank" rel="noopener noreferrer" class="notice-link">
+                A 2-Day Workshop on Hydrological Extremes: Implications of Climate Change
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/images/SY MTE TT.webp" target="_blank" rel="noopener noreferrer" class="notice-link">
+                SY MTE TimeTable
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/pdf/timetable/Time Table SY B.Tech Re-ETE Sem-IV April-May 2022-23.pdf" target="_blank" rel="noopener noreferrer" class="notice-link">
+                Re-END Term Examination Timetable S.Y. B.Tech
+              </a>
+            </div>
+            <div class="notice-item">
+              <a href="assets/images/carousel_new/Kalpataru Poster Clickable.pdf" target="_blank" rel="noopener noreferrer" class="notice-link">
+                Kalpataru Scholarship
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Helpdesk -->
+        <div class="sidebar-card" style="background: linear-gradient(135deg, var(--pccoe-navy-wash) 0%, #ffffff 100%);">
+          <div class="sidebar-header" style="background: var(--pccoe-navy); border-bottom: 2px solid var(--pccoe-gold-primary);">
+            <i class="fa-solid fa-headset" aria-hidden="true"></i> Department Helpdesk
+          </div>
+          <div style="padding: 16px; font-size: 0.825rem;">
+            <p style="color: var(--pccoe-navy); font-weight: 700; margin-bottom: 6px;"><i class="fa-solid fa-phone" style="color: var(--pccoe-gold-dark);" aria-hidden="true"></i> +91 - 8087174347 / 9960984347</p>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;"><i class="fa-solid fa-envelope" style="color: var(--pccoe-gold-dark);" aria-hidden="true"></i> pccoeadmin@gmail.com</p>
+            <a href="contact.html" class="glance-btn" style="width: 100%;">Contact us &rarr;</a>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Main Page Content Stream -->
+      <main class="col-lg-9 col-md-8 main-content-stream" id="main-content" role="main">
+        <h1 class="visually-hidden">Department of Civil Engineering, Pimpri Chinchwad College of Engineering (PCCOE), Pune</h1>
+
+        <!-- 1. ABOUT US & VISION / MISSION -->
+        <section class="content-block-card" id="about-us">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-building-columns" aria-hidden="true"></i> Welcome to Department of Civil Engineering
+            </h2>
+            <span class="block-badge">Since 2012 • UG 60 / PG 18</span>
+          </div>
+          <div class="block-body">
+            <p class="about-dept-intro">
+              <strong>Civil engineering</strong>, a cornerstone of modern infrastructure development, was introduced as a discipline at PCCOE, Nigdi, from Academic Year 2012-13. With a steadfast commitment to offer exemplarily Ethical, Sustainable and Value added quality education with academic excellence, the department has continually evolved to meet the dynamic demands of the Construction Industry. Committed to shaping versatile professionals, the department proudly offers a comprehensive NBA accredited (UG and PG): Bachelor's Degree program in Civil Engineering with intake of 60 and an M.Tech. program in Construction Management, catering to 18 aspiring professionals. We have PhD-Civil research Centre also. Since 2020 we are Autonomous Institute.
+            </p>
+            <p class="about-dept-intro">
+              Our state-of-the-art facilities include meticulously equipped 13 laboratories covering essential domains such as Construction Management, Structural Design, Water Resources and Environmental Engineering, and Geotechnical-Transportation Engineering. From hands-on training to cutting-edge research opportunities, we provide an immersive learning environment that empowers our undergraduate (UG) and postgraduate (PG) students to excel and innovate in the field of civil engineering. The department has 14+ MoU with different Industries along with centre of excellence for: 3D Concrete printing Lab and Transportation Lab.
+            </p>
+            <p class="about-dept-intro mb-4">
+              With qualified and experienced faculty from all the core domains of Civil Engineering we excel in <strong>academics, research and development</strong> and <strong>industry institute interactions</strong> for further development of our students in all the areas like <strong>Knowledge-Skill-Attitude</strong>. As a result of all this, we have Academic rank holders since first batch 2016 to last batch 2023 at SPPU level, good number of MPSC selections, private core company placements, higher study (ME/MTech/MS) and entrepreneurs.
+            </p>
+
+            <div class="row g-3 mt-1 pt-3 border-top">
+              <div class="col-md-5">
+                <div class="info-pane h-100 mb-0">
+                  <h3 class="info-pane-title"><i class="fa-solid fa-eye" aria-hidden="true"></i> Vision</h3>
+                  <p class="mb-0 small" style="line-height: 1.65; color: var(--text-secondary);">
+                    To establish as a premier civil engineering department in Maharashtra in the coming five years by providing quality education, fostering innovation with ethical values to serve the society.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="info-pane h-100 mb-0">
+                  <h3 class="info-pane-title"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Mission</h3>
+                  <ul class="spec-list mb-0">
+                    <li class="spec-item"><span class="badge bg-primary rounded-pill">1</span> <div>Fostering value-based education to achieve academic excellence with the right attitude and professional ethics.</div></li>
+                    <li class="spec-item"><span class="badge bg-primary rounded-pill">2</span> <div>Inculcating a culture of research and innovation, with an aim of serving society in a sustainable manner.</div></li>
+                    <li class="spec-item"><span class="badge bg-primary rounded-pill">3</span> <div>Developing skilled civil engineers with an ability to provide solutions to meet national and global challenges in accordance with the needs of the society.</div></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CIVIL DEPARTMENT AT A GLANCE -->
+        <section class="content-block-card" id="dept-glance">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-shapes" aria-hidden="true"></i> Civil Department at Glance
+            </h2>
+            <span class="block-badge">Overview</span>
+          </div>
+          <div class="block-body">
+            <div class="glance-grid">
+              <div class="glance-card">
+                <div class="glance-media-box">
+                  <img src="assets/images/carousel_new/civl_dept_main_img.webp" alt="Department of Civil Engineering" class="glance-img" loading="lazy">
+                  <span class="glance-badge-tag">Department</span>
+                </div>
+                <div class="glance-content">
+                  <h3 class="glance-title">CIVIL ENGINEERING</h3>
+                  <p class="glance-text">Overview, PEOs, PSOs, POs, Board of Studies and Departmental Advisory Board.</p>
+                  <a href="about.html" class="glance-btn">Know More &rarr;</a>
+                </div>
+              </div>
+
+              <div class="glance-card">
+                <div class="glance-media-box">
+                  <img src="assets/images/faculty/akgaikwad.webp" alt="Dr. Ajay K. Gaikwad, HOD Civil" class="glance-img contain-mode" loading="lazy">
+                  <span class="glance-badge-tag">HOD Desk</span>
+                </div>
+                <div class="glance-content">
+                  <h3 class="glance-title">FROM HOD'S DESK</h3>
+                  <p class="glance-text">Dr. Ajay K. Gaikwad's message on ethical, sustainable and industry-ready education.</p>
+                  <a href="hod-desk.html" class="glance-btn">Know More &rarr;</a>
+                </div>
+              </div>
+
+              <div class="glance-card">
+                <div class="glance-media-box d-flex align-items-center justify-content-center" style="background: var(--pccoe-navy-wash);">
+                  <i class="fa-solid fa-medal" style="font-size: 3.5rem; color: var(--pccoe-navy);" aria-hidden="true"></i>
+                  <span class="glance-badge-tag">Rank Holders</span>
+                </div>
+                <div class="glance-content">
+                  <h3 class="glance-title">UNIVERSITY TOPPERS</h3>
+                  <p class="glance-text">SPPU University Rank Holders since the first 2016 batch, GATE &amp; MPSC achievers.</p>
+                  <a href="rank-holders.html" class="glance-btn">Know More &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. EXPLORE CIVIL ENGINEERING PILLARS -->
+        <section class="content-block-card" id="important-links">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-compass" aria-hidden="true"></i> Explore Civil Engineering
+            </h2>
+            <span class="block-badge">Important Links</span>
+          </div>
+          <div class="block-body">
+            <div class="honours-mini-grid">
+              <a href="specializations.html" class="pillar-mini-card text-center text-decoration-none">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold mb-1" style="color: var(--pccoe-navy);">Specializations</h3>
+                <span class="small text-muted">Core &amp; Emerging Tracks</span>
+              </a>
+              <a href="infrastructure.html" class="pillar-mini-card text-center text-decoration-none">
+                <i class="fa-solid fa-city" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold mb-1" style="color: var(--pccoe-navy);">Infrastructure</h3>
+                <span class="small text-muted">13 Laboratories &amp; Studios</span>
+              </a>
+              <a href="faculty-achievements.html" class="pillar-mini-card text-center text-decoration-none">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold mb-1" style="color: var(--pccoe-navy);">Achievements</h3>
+                <span class="small text-muted">Faculty &amp; Student Honours</span>
+              </a>
+              <a href="ciesa.html" class="pillar-mini-card text-center text-decoration-none">
+                <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold mb-1" style="color: var(--pccoe-navy);">Student (CiESA)</h3>
+                <span class="small text-muted">Activities, Events &amp; Clubs</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MAJOR FACILITIES SHOWCASE -->
+        <section class="content-block-card" id="major-facilities">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-microscope" aria-hidden="true"></i> Major Facilities
+            </h2>
+            <span class="block-badge">Testing &amp; Research Equipment</span>
+          </div>
+          <div class="block-body">
+            <div class="facility-showcase-grid">
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/universal_testing.webp" alt="Universal Testing Machine" loading="lazy"></div>
+                <div class="facility-showcase-label">Universal Testing Machine</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/compression_testing.webp" alt="Compression Testing Machine" loading="lazy"></div>
+                <div class="facility-showcase-label">Compression Testing Machine</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/soil_direct.webp" alt="Soil Direct Shear Test" loading="lazy"></div>
+                <div class="facility-showcase-label">Soil Direct Shear Test</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/soil_triaxial.webp" alt="Soil Triaxial Test" loading="lazy"></div>
+                <div class="facility-showcase-label">Soil Triaxial Test</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/soil_aquifer.webp" alt="Soil Aquifer Treatment" loading="lazy"></div>
+                <div class="facility-showcase-label">Soil Aquifer Treatment</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/flexural_testing.webp" alt="Flexural Testing Machine" loading="lazy"></div>
+                <div class="facility-showcase-label">Flexural Testing Machine</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/bioreactor.webp" alt="Household Bioreactor" loading="lazy"></div>
+                <div class="facility-showcase-label">Household Bioreactor</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/windTunnel.webp" alt="Wind Tunnel" loading="lazy"></div>
+                <div class="facility-showcase-label">Wind Tunnel</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/flow_through.webp" alt="Flow Through Weirs" loading="lazy"></div>
+                <div class="facility-showcase-label">Flow Through Weirs</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/Venturimeter and orificemeter appratus.webp" alt="Venturimeter and Orificemeter Apparatus" loading="lazy"></div>
+                <div class="facility-showcase-label">Venturimeter and Orificemeter Apparatus</div>
+              </div>
+              <div class="facility-showcase-card">
+                <div class="facility-showcase-media"><img src="assets/images/facilities/RCPT Apparatus.webp" alt="RCPT Apparatus" loading="lazy"></div>
+                <div class="facility-showcase-label">RCPT Apparatus</div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+              <a href="laboratories.html" class="glance-btn">Explore All Laboratories &rarr;</a>
+              <a href="testing-consultancy.html" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">Testing &amp; Consultancy</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. DEPARTMENT HIGHLIGHTS & EVENT FLYERS (6 Kept Home Flyers) -->
+        <section class="content-block-card" id="highlights-flyers">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-images" aria-hidden="true"></i> Department Highlights &amp; Flyers
+            </h2>
+            <span class="block-badge">Achievements &amp; Events</span>
+          </div>
+          <div class="block-body">
+            <div class="flyer-showcase-grid">
+              <a href="assets/images/carousel_new/eco-rangers-competition-2025.png" target="_blank" rel="noopener noreferrer" class="flyer-showcase-card">
+                <div class="flyer-showcase-media"><img src="assets/images/carousel_new/eco-rangers-competition-2025.png" alt="Eco Rangers Competition 2025" loading="lazy"></div>
+                <div class="flyer-showcase-caption">Eco Rangers Competition 2025</div>
+              </a>
+              <a href="assets/images/carousel_new/igbc-student.png" target="_blank" rel="noopener noreferrer" class="flyer-showcase-card">
+                <div class="flyer-showcase-media"><img src="assets/images/carousel_new/igbc-student.png" alt="IGBC Student Chapter" loading="lazy"></div>
+                <div class="flyer-showcase-caption">IGBC Student Chapter</div>
+              </a>
+              <a href="assets/images/carousel_new/kalpataru Scholarship.webp" target="_blank" rel="noopener noreferrer" class="flyer-showcase-card">
+                <div class="flyer-showcase-media"><img src="assets/images/carousel_new/kalpataru Scholarship.webp" alt="Kalpataru Scholarship" loading="lazy"></div>
+                <div class="flyer-showcase-caption">Kalpataru Scholarship</div>
+              </a>
+              <a href="assets/images/carousel_new/kviff-2025-01.jpg" target="_blank" rel="noopener noreferrer" class="flyer-showcase-card">
+                <div class="flyer-showcase-media"><img src="assets/images/carousel_new/kviff-2025-01.jpg" alt="Kirloskar Vasundhara International Film Festival 2025" loading="lazy"></div>
+                <div class="flyer-showcase-caption">KVIFF 2025</div>
+              </a>
+              <a href="assets/images/carousel_new/sthapatya-2025.png" target="_blank" rel="noopener noreferrer" class="flyer-showcase-card">
+                <div class="flyer-showcase-media"><img src="assets/images/carousel_new/sthapatya-2025.png" alt="Sthapatya 2025" loading="lazy"></div>
+                <div class="flyer-showcase-caption">Sthapatya 2025</div>
+              </a>
+              <a href="assets/images/carousel_new/ty-civil-2023-24-topper.webp" target="_blank" rel="noopener noreferrer" class="flyer-showcase-card">
+                <div class="flyer-showcase-media"><img src="assets/images/carousel_new/ty-civil-2023-24-topper.webp" alt="T.Y. Civil A.Y. 2023-24 Toppers" loading="lazy"></div>
+                <div class="flyer-showcase-caption">T.Y. Civil Toppers 2023-24</div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. DEPARTMENTAL BULLETIN - "KSHITIJ" -->
+        <section class="content-block-card" id="kshitij-bulletin">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-newspaper" aria-hidden="true"></i> Departmental Bulletin — "Kshitij"
+            </h2>
+            <span class="block-badge">10 Issues</span>
+          </div>
+          <div class="block-body">
+            <div class="pdf-download-grid">
+              <a href="assets/pdf/bulletin/Kshitij 2025-26 SEM 1.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2025-26 SEM 1</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij 2024-25 SEM2.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2024-25 SEM 2</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij 2024-25 SEM1.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2024-25 SEM 1</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij 2023-24 SEM2.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2023-24 SEM 2</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij 2023-24 SEM1.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2023-24 SEM 1</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij 2022-23 SEM2.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2022-23 SEM 2</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij 2022-23 SEM1.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2022-23 SEM 1</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij2021-22Sem1-compressed.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2021-22 Sem 1</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij2020-21Sem2.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2020-21 Sem 2</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="assets/pdf/bulletin/Kshitij2020-21Sem1.pdf" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left"><div class="pdf-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div class="pdf-info"><span class="pdf-title">Kshitij 2020-21 Sem 1</span><span class="pdf-meta">Department Newsletter (PDF)</span></div></div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. STUDENT TESTIMONIALS -->
+        <section class="content-block-card" id="testimonials">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-comments" aria-hidden="true"></i> Student Testimonials
+            </h2>
+            <span class="block-badge">Alumni Voices</span>
+          </div>
+          <div class="block-body testimonials-wrapper">
+            <div class="testimonial-track-container">
+              <div class="testimonial-track">
+
+                <div class="testimonial-slide-page">
+                  <div class="testimonial-modern-card">
+                    <div class="testi-avatar-frame">
+                      <img src="assets/images/testimonial/mrunal-pccoe.webp" alt="Mrunal Pophale" class="testi-avatar-img" loading="lazy">
                     </div>
-                    <p class="mb-0">
-                      To establish as a premier civil engineering department in Maharashtra in the coming five years by providing quality education, fostering innovation with ethical values to serve the society.
-                    </p>
+                    <h3 class="testi-name">Mrunal Pophale</h3>
+                    <div class="testi-role">Civil Engineering, 2021 Batch</div>
+                    <p class="testi-quote">"Hello I am Mrunal Shripad Pophale. Firstly the Campus is Eye Catching. Faculties are very good, having very deep core knowledge of their respective fields. Labs are well equipped with high-quality Equipments. Overall It was amazing experience in PCCoE."</p>
+                  </div>
+
+                  <div class="testimonial-modern-card">
+                    <div class="testi-avatar-frame">
+                      <img src="assets/images/testimonial/shivam-bondre.webp" alt="Shivam Bondre" class="testi-avatar-img" loading="lazy">
+                    </div>
+                    <h3 class="testi-name">Shivam Bondre</h3>
+                    <div class="testi-role">Civil Engineering, 2022 Batch</div>
+                    <p class="testi-quote">"Some may call it "school" But, being school it also brings opportunity to have that everlasting friendship and camaraderie, at the end It leaves you with so many livish memories to cherish forever."</p>
+                  </div>
+
+                  <div class="testimonial-modern-card">
+                    <div class="testi-avatar-frame">
+                      <img src="assets/images/testimonial/Dhananjay-gaonkar.webp" alt="Dhananjay Gaonkar" class="testi-avatar-img" loading="lazy">
+                    </div>
+                    <h3 class="testi-name">Dhananjay Gaonkar</h3>
+                    <div class="testi-role">Civil Engineering, 2020 Batch</div>
+                    <p class="testi-quote">"Being awarded with the "B.G Shirke Award", it is the outcome of consistent efforts to excel in applying the Civil Engineering concepts and hence I would like to thank PCCOE Civil Dept for incubating me in such an environment where i could practice the same ideology in my Engineering life."</p>
                   </div>
                 </div>
-                <div class="col-12">
-                  <div class="vm-card vm-mission">
-                    <div class="vm-card-head">
-                      <span class="vm-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
-                      <h3 class="vm-card-title">Mission</h3>
-                    </div>
-                    <ul class="vm-mission-list">
-                      <li><span class="vm-num">1</span><span>Fostering value-based education to achieve academic excellence with the right attitude and professional ethics.</span></li>
-                      <li><span class="vm-num">2</span><span>Inculcating a culture of research and innovation, with an aim of serving society in a sustainable manner.</span></li>
-                      <li><span class="vm-num">3</span><span>Developing skilled civil engineers with an ability to provide solutions to meet national and global challenges in accordance with the needs of the society.</span></li>
-                    </ul>
-                  </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. IMPORTANT LINKS -->
+        <section class="content-block-card" id="university-links">
+          <div class="block-header">
+            <h2 class="block-header-title m-0">
+              <i class="fa-solid fa-link" aria-hidden="true"></i> Institutional &amp; Regulatory Links
+            </h2>
+            <span class="block-badge">Important Links</span>
+          </div>
+          <div class="block-body">
+            <div class="pdf-download-grid">
+              <a href="http://www.unipune.ac.in/" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left">
+                  <div class="pdf-icon" style="background: var(--pccoe-navy-subtle); color: var(--pccoe-navy);"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+                  <div class="pdf-info"><span class="pdf-title">Savitribai Phule Pune University</span></div>
                 </div>
-              </div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="http://www.pccoepune.com/" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left">
+                  <div class="pdf-icon" style="background: var(--pccoe-navy-subtle); color: var(--pccoe-navy);"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                  <div class="pdf-info"><span class="pdf-title">Pimpri Chinchwad College Of Engineering</span></div>
+                </div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
+              <a href="https://www.aicte-india.org/" target="_blank" rel="noopener noreferrer" class="pdf-card">
+                <div class="pdf-card-left">
+                  <div class="pdf-icon" style="background: var(--pccoe-navy-subtle); color: var(--pccoe-navy);"><i class="fa-solid fa-landmark" aria-hidden="true"></i></div>
+                  <div class="pdf-info"><span class="pdf-title">All India Council for Technical Education</span></div>
+                </div>
+                <span class="pdf-download-btn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              </a>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
+
+      </main>
     </div>
-  </section>
+  </div>
 
-  <!-- 5. IMPORTANT LINKS -->
-  <section class="section-block" id="important-links">
-    <div class="container">
-      <div class="section-title text-center mx-auto reveal">
-        <span class="section-eyebrow">EXPLORE CIVIL ENGINEERING</span>
-        <h2 class="section-heading">Important Links</h2>
-      </div>
-      <div class="row g-4 justify-content-center">
-        <div class="col-6 col-md-4 col-lg reveal" data-delay="0">
-          <a href="about.html" class="quick-tile">
-            <span class="quick-tile-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
-            <h3>Department</h3>
-            <span>Overview, PEOs, PSOs &amp; POs</span>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg reveal" data-delay="80">
-          <a href="rank-holders.html" class="quick-tile">
-            <span class="quick-tile-icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
-            <h3>Rank Holders</h3>
-            <span>SPPU University Toppers</span>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg reveal" data-delay="160">
-          <a href="infrastructure.html" class="quick-tile">
-            <span class="quick-tile-icon"><i class="fa-solid fa-city" aria-hidden="true"></i></span>
-            <h3>Infrastructure</h3>
-            <span>13 Laboratories &amp; Studios</span>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg reveal" data-delay="240">
-          <a href="faculty-achievements.html" class="quick-tile">
-            <span class="quick-tile-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
-            <h3>Achievements</h3>
-            <span>Faculty &amp; Student Honours</span>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg reveal" data-delay="320">
-          <a href="ciesa.html" class="quick-tile">
-            <span class="quick-tile-icon"><i class="fa-solid fa-users-gear" aria-hidden="true"></i></span>
-            <h3>Student (CiESA)</h3>
-            <span>Activities, Events &amp; Clubs</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Shared Master Footer & Back to Top -->
+  <div data-pccoe-footer></div>
 
-  <!-- 6. MAJOR FACILITIES SHOWCASE -->
-  <section class="section-block bg-soft" id="major-facilities">
-    <div class="container">
-      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4 reveal">
-        <div>
-          <span class="section-eyebrow">TESTING &amp; RESEARCH EQUIPMENT</span>
-          <h2 class="section-heading mb-0">Major Facilities</h2>
-        </div>
-        <div class="d-flex gap-2">
-          <a href="laboratories.html" class="btn btn-primary btn-sm px-3 rounded-pill">Explore All Laboratories <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
-          <a href="testing-consultancy.html" class="btn btn-outline-primary btn-sm px-3 rounded-pill">Testing &amp; Consultancy</a>
-        </div>
-      </div>
-
-      <div class="row g-3 g-md-4">
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/universal_testing.webp" alt="Universal Testing Machine" loading="lazy"></div>
-            <div class="facility-label">Universal Testing Machine</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/compression_testing.webp" alt="Compression Testing Machine" loading="lazy"></div>
-            <div class="facility-label">Compression Testing Machine</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/soil_direct.webp" alt="Soil Direct Shear Test" loading="lazy"></div>
-            <div class="facility-label">Soil Direct Shear Test</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/soil_triaxial.webp" alt="Soil Triaxial Test" loading="lazy"></div>
-            <div class="facility-label">Soil Triaxial Test</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/soil_aquifer.webp" alt="Soil Aquifer Treatment" loading="lazy"></div>
-            <div class="facility-label">Soil Aquifer Treatment</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/flexural_testing.webp" alt="Flexural Testing Machine" loading="lazy"></div>
-            <div class="facility-label">Flexural Testing Machine</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/bioreactor.webp" alt="Household Bioreactor" loading="lazy"></div>
-            <div class="facility-label">Household Bioreactor</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/windTunnel.webp" alt="Wind Tunnel" loading="lazy"></div>
-            <div class="facility-label">Wind Tunnel</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-4 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/flow_through.webp" alt="Flow Through Weirs" loading="lazy"></div>
-            <div class="facility-label">Flow Through Weirs</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-4 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/Venturimeter and orificemeter appratus.webp" alt="Venturimeter and Orificemeter Apparatus" loading="lazy"></div>
-            <div class="facility-label">Venturimeter and Orificemeter Apparatus</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg-4 reveal">
-          <div class="facility-card">
-            <div class="facility-media"><img src="assets/images/facilities/RCPT Apparatus.webp" alt="RCPT Apparatus" loading="lazy"></div>
-            <div class="facility-label">RCPT Apparatus</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. DEPARTMENT HIGHLIGHTS & EVENT FLYERS -->
-  <section class="section-block" id="highlights-flyers">
-    <div class="container">
-      <div class="section-title text-start reveal">
-        <span class="section-eyebrow">ACHIEVEMENTS &amp; EVENTS</span>
-        <h2 class="section-heading">Department Highlights &amp; Flyers</h2>
-      </div>
-      <div class="row g-3 g-md-4">
-        <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="0">
-          <a href="assets/images/carousel_new/eco-rangers-competition-2025.png" target="_blank" rel="noopener noreferrer" class="flyer-card">
-            <div class="flyer-media"><img src="assets/images/carousel_new/eco-rangers-competition-2025.png" alt="Eco Rangers Competition 2025" loading="lazy"></div>
-            <div class="flyer-caption">Eco Rangers Competition 2025</div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="80">
-          <a href="assets/images/carousel_new/igbc-student.png" target="_blank" rel="noopener noreferrer" class="flyer-card">
-            <div class="flyer-media"><img src="assets/images/carousel_new/igbc-student.png" alt="IGBC Student Chapter" loading="lazy"></div>
-            <div class="flyer-caption">IGBC Student Chapter</div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="160">
-          <a href="assets/images/carousel_new/kalpataru Scholarship.webp" target="_blank" rel="noopener noreferrer" class="flyer-card">
-            <div class="flyer-media"><img src="assets/images/carousel_new/kalpataru Scholarship.webp" alt="Kalpataru Scholarship" loading="lazy"></div>
-            <div class="flyer-caption">Kalpataru Scholarship</div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="240">
-          <a href="assets/images/carousel_new/kviff-2025-01.jpg" target="_blank" rel="noopener noreferrer" class="flyer-card">
-            <div class="flyer-media"><img src="assets/images/carousel_new/kviff-2025-01.jpg" alt="Kirloskar Vasundhara International Film Festival 2025" loading="lazy"></div>
-            <div class="flyer-caption">KVIFF 2025</div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="320">
-          <a href="assets/images/carousel_new/sthapatya-2025.png" target="_blank" rel="noopener noreferrer" class="flyer-card">
-            <div class="flyer-media"><img src="assets/images/carousel_new/sthapatya-2025.png" alt="Sthapatya 2025" loading="lazy"></div>
-            <div class="flyer-caption">Sthapatya 2025</div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 reveal" data-delay="400">
-          <a href="assets/images/carousel_new/ty-civil-2023-24-topper.webp" target="_blank" rel="noopener noreferrer" class="flyer-card">
-            <div class="flyer-media"><img src="assets/images/carousel_new/ty-civil-2023-24-topper.webp" alt="T.Y. Civil A.Y. 2023-24 Toppers" loading="lazy"></div>
-            <div class="flyer-caption">T.Y. Civil Toppers 2023-24</div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. DEPARTMENTAL BULLETIN - "KSHITIJ" -->
-  <section class="section-block bg-soft" id="kshitij-bulletin">
-    <div class="container">
-      <div class="section-title text-start reveal">
-        <span class="section-eyebrow">PUBLICATIONS &amp; NEWSLETTER</span>
-        <h2 class="section-heading">Departmental Bulletin — "Kshitij"</h2>
-      </div>
-      <div class="bulletin-grid reveal">
-        <a href="assets/pdf/bulletin/Kshitij 2025-26 SEM 1.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2025-26 SEM 1</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij 2024-25 SEM2.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2024-25 SEM 2</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij 2024-25 SEM1.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2024-25 SEM 1</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij 2023-24 SEM2.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2023-24 SEM 2</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij 2023-24 SEM1.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2023-24 SEM 1</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij 2022-23 SEM2.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2022-23 SEM 2</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij 2022-23 SEM1.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2022-23 SEM 1</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij2021-22Sem1-compressed.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2021-22 Sem 1</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij2020-21Sem2.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2020-21 Sem 2</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="assets/pdf/bulletin/Kshitij2020-21Sem1.pdf" target="_blank" rel="noopener noreferrer" class="bulletin-link"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Kshitij 2020-21 Sem 1</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. TESTIMONIALS + DEPARTMENT WALKTHROUGH VIDEO -->
-  <section class="section-block bg-navy" id="testimonials">
-    <div class="container">
-      <div class="row g-4 g-lg-5 align-items-start">
-
-        <div class="col-lg-6 reveal">
-          <h2 class="section-heading text-white mb-4">Student Testimonials</h2>
-          <div id="testimonialCarousel" class="carousel slide testimonial-carousel" data-bs-ride="carousel" data-bs-interval="7000">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <figure class="testimonial-card">
-                  <i class="fa-solid fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                  <blockquote class="testimonial-text"><p>Hello I am Mrunal Shripad Pophale. Firstly the Campus is Eye Catching. Faculties are very good, having very deep core knowledge of their respective fields. Labs are well equipped with high-quality Equipments. Overall It was amazing experience in PCCoE.</p></blockquote>
-                  <figcaption class="testimonial-person">
-                    <img src="assets/images/testimonial/mrunal-pccoe.webp" alt="Mrunal Pophale" loading="lazy">
-                    <div>
-                      <span>Mrunal Pophale</span>
-                      <span class="testimonial-role">Civil Engineering, 2021 Batch</span>
-                    </div>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="carousel-item">
-                <figure class="testimonial-card">
-                  <i class="fa-solid fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                  <blockquote class="testimonial-text"><p>Some may call it "school" But, being school it also brings opportunity to have that everlasting friendship and camaraderie, at the end It leaves you with so many livish memories to cherish forever.</p></blockquote>
-                  <figcaption class="testimonial-person">
-                    <img src="assets/images/testimonial/shivam-bondre.webp" alt="Shivam Bondre" loading="lazy">
-                    <div>
-                      <span>Shivam Bondre</span>
-                      <span class="testimonial-role">Civil Engineering, 2022 Batch</span>
-                    </div>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="carousel-item">
-                <figure class="testimonial-card">
-                  <i class="fa-solid fa-quote-left testimonial-quote" aria-hidden="true"></i>
-                  <blockquote class="testimonial-text"><p>Being awarded with the "B.G Shirke Award", it is the outcome of consistent efforts to excel in applying the Civil Engineering concepts and hence I would like to thank PCCOE Civil Dept for incubating me in such an environment where i could practice the same ideology in my Engineering life.</p></blockquote>
-                  <figcaption class="testimonial-person">
-                    <img src="assets/images/testimonial/Dhananjay-gaonkar.webp" alt="Dhananjay Gaonkar" loading="lazy">
-                    <div>
-                      <span>Dhananjay Gaonkar</span>
-                      <span class="testimonial-role">Civil Engineering, 2020 Batch</span>
-                    </div>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="testimonial-controls">
-              <button class="testimonial-btn" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous testimonial"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-              <div class="carousel-indicators testimonial-dots">
-                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Mrunal Pophale"></button>
-                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Shivam Bondre"></button>
-                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Dhananjay Gaonkar"></button>
-              </div>
-              <button class="testimonial-btn" type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="next" data-bs-slide="next" aria-label="Next testimonial"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6 reveal" data-delay="150">
-          <h2 class="section-heading text-white mb-4">Department Walkthrough</h2>
-          <div class="video-frame ratio ratio-16x9">
-            <iframe src="https://www.youtube.com/embed/-IK0mIhCpcs" title="Civil Engineering Department Walkthrough" loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-          <a href="https://youtu.be/-IK0mIhCpcs" target="_blank" rel="noopener noreferrer" class="video-caption"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch on YouTube: Civil Department Walkthrough</a>
-          <div class="video-pill-links">
-            <a href="dept-video.html" class="video-pill-link"><i class="fa-solid fa-film" aria-hidden="true"></i> Department Video</a>
-            <a href="lab-videos.html" class="video-pill-link"><i class="fa-solid fa-flask" aria-hidden="true"></i> Lab Videos</a>
-            <a href="student-review.html" class="video-pill-link"><i class="fa-solid fa-comments" aria-hidden="true"></i> Student Review</a>
-            <a href="student-testimonial.html" class="video-pill-link"><i class="fa-solid fa-video" aria-hidden="true"></i> Video Testimonials</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-</main>
-<!-- ===== PAGE CONTENT END ===== -->
-
-<div id="site-footer"></div>
-
-<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/components.js"></script>
-<script src="assets/js/main.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/site-components.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
