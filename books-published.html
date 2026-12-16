@@ -3,55 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
   <title>Books Published | PCCOE Civil Engineering</title>
   <meta name="description" content="Explore faculty-authored civil engineering textbooks by Dr. Mali, Swapnil Gorade &amp; team. Download details of PCCOE-published books for academic reference.">
-  <meta name="theme-color" content="#073860">
+  <meta name="theme-color" content="#035a91">
   <link rel="icon" type="image/webp" href="assets/images/PCCOE_icon.webp">
 
   <!-- Fonts and icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Bootstrap 5 -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
 
-  <!-- Site styles -->
+  <!-- Shared Design System & Component Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 <body>
-<div id="site-header"></div>
 
-<main id="main-content">
-  <section class="civil-page-hero">
+  <!-- Shared Site Header & Navigation -->
+  <div data-pccoe-header></div>
+
+  <!-- Page Header Banner -->
+  <section class="page-header-banner" aria-label="Page Title and Hierarchy">
     <div class="container">
-      <h1 class="civil-page-hero-title">Books Published</h1>
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-          <li class="breadcrumb-item">Research &amp; Development</li>
-          <li class="breadcrumb-item active" aria-current="page">Books Published</li>
-        </ol>
+      <nav class="breadcrumbs-nav" aria-label="Breadcrumbs">
+        <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span>Research &amp; Development</span>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span class="current-page">Books Published</span>
       </nav>
+      <h1 class="page-title">Books Published</h1>
+      <p class="page-subtitle">Department of Civil Engineering, Pimpri Chinchwad College of Engineering (PCCOE), Pune.</p>
     </div>
   </section>
 
-  <section class="civil-page-body">
-    <div class="container">
-      <div class="row g-4">
-        <aside class="col-lg-3">
-          <div class="civil-side-stack">
-            <nav id="side-menu" data-sidebar="research" aria-label="Section menu"></nav>
-            <div id="video-card"></div>
-          </div>
-        </aside>
+  <!-- Main Content with Sidebar -->
+  <main class="container py-4" id="main-content">
+    <div class="row g-4">
 
-        <!-- ===== PAGE CONTENT START ===== -->
-        <div class="col-lg-9 civil-content">
-<div class="card">
-  <h2 class="card-header">Books Published</h2>
+      <aside class="col-lg-3 col-md-4" aria-label="Section Navigation">
+        <div>
+          <div data-pccoe-sidebar="research" data-pccoe-sidebar-mode="partial"></div>
+          <div data-pccoe-video></div>
+        </div>
+      </aside>
+
+      <!-- ===== PAGE CONTENT START ===== -->
+      <div class="col-lg-9 col-md-8">
+<div class="card shadow-sm border-0 mb-4 overflow-hidden">
+  <h2 class="card-header bg-info text-white text-uppercase py-3 px-4 m-0 h6">Books Published</h2>
   <div class="card-body">
     <div>
 
@@ -63,10 +67,10 @@
 
                     <h4 class="section-heading fw-bold text-primary pb-2">Books Published</h4>
 
-                    <div class="civil-gallery-grid">
+                    <div class="portal-gallery-grid">
 						
 						
-						<div class="p-2 h-100 civil-gallery-card">
+						<div class="p-2 h-100 portal-gallery-card">
 
 							<div class="card h-100">
 
@@ -84,7 +88,7 @@
 
                         </div>
 						
-						<div class="p-2 h-100 civil-gallery-card">
+						<div class="p-2 h-100 portal-gallery-card">
 
 							<div class="card h-100">
 
@@ -103,7 +107,7 @@
                         </div>
 						
 						
-						<div class="p-2 h-100 civil-gallery-card">
+						<div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -121,7 +125,7 @@
 
                         </div>
 						
-						<div class="p-2 h-100 civil-gallery-card">
+						<div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -143,7 +147,7 @@
 						
 						
 						
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -163,7 +167,7 @@
 
                         
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -183,7 +187,7 @@
 
                         
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -203,7 +207,7 @@
 
                         
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -223,7 +227,7 @@
 
                         
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -243,7 +247,7 @@
 
                         
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -263,7 +267,7 @@
 
 
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -283,7 +287,7 @@
 
                         
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -303,7 +307,7 @@
 
 
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -323,7 +327,7 @@
 
 
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -343,7 +347,7 @@
 
 
 
-                        <div class="p-2 h-100 civil-gallery-card">
+                        <div class="p-2 h-100 portal-gallery-card">
 
                             <div class="card h-100">
 
@@ -410,17 +414,17 @@
             </div>
   </div>
 </div>
-        </div>
-        <!-- ===== PAGE CONTENT END ===== -->
       </div>
+      <!-- ===== PAGE CONTENT END ===== -->
+
     </div>
-  </section>
-</main>
+  </main>
 
-<div id="site-footer"></div>
+  <!-- Shared Master Footer & Back to Top -->
+  <div data-pccoe-footer></div>
 
-<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/components.js"></script>
-<script src="assets/js/main.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/site-components.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
