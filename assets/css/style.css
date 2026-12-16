@@ -6014,6 +6014,7 @@ body.contrast-high .brand-header,
 body.contrast-high .card,
 body.contrast-high .content-card,
 body.contrast-high .content-block-card,
+body.contrast-high .sidebar-card,
 body.contrast-high .faculty-card,
 body.contrast-high .metric-card,
 body.contrast-high .glance-card,
@@ -6036,6 +6037,12 @@ body.contrast-high main table.table td {
   border-color: #ffe066 !important;
 }
 
+body.contrast-high .sidebar-header {
+  background: #0b0f17 !important;
+  color: #ffe066 !important;
+  border-bottom: 2px solid #ffe066 !important;
+}
+
 body.contrast-high .college-name,
 body.contrast-high h1,
 body.contrast-high h2,
@@ -6052,16 +6059,19 @@ body.contrast-high p,
 body.contrast-high li,
 body.contrast-high span:not(.badge),
 body.contrast-high .text-muted,
+body.contrast-high .metric-label,
 body.contrast-high .faculty-card-desig {
   color: #f1f5f9 !important;
 }
 
-body.contrast-high a:not(.btn):not(.nav-link-btn):not(.list-group-item.active) {
+body.contrast-high a:not(.btn):not(.nav-link-btn):not(.list-group-item.active):not(.sidebar-nav-item.active a) {
   color: #7dd3fc !important;
   text-decoration: underline;
 }
 
-body.contrast-high .list-group-item.active {
+body.contrast-high .list-group-item.active,
+body.contrast-high .sidebar-nav-item.active,
+body.contrast-high .sidebar-nav-item.active a {
   background-color: #ffe066 !important;
   color: #000000 !important;
   border-color: #ffe066 !important;

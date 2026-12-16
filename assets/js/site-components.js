@@ -75,24 +75,16 @@
 
     await Promise.all(slots.map(async function (slot) {
       var rawKey = (slot.getAttribute('data-pccoe-sidebar') || '').toLowerCase().trim();
+      var preferPartial = slot.getAttribute('data-pccoe-sidebar-mode') === 'partial';
       var partialPath = 'partials/sidebar-' + rawKey + '.html';
 
-      try {
-        var resp = await fetch(new URL(partialPath, siteRoot), { cache: 'no-store' });
-        if (resp.ok) {
-          slot.innerHTML = await resp.text();
-          markActiveSidebarLinks(slot, currentPage, activePage);
-          return;
-        }
-      } catch (_) {}
-
-      var matchedItem = navItems.find(function (item) {
+      var matchedItem = !preferPartial ? navItems.find(function (item) {
         var btn = item.querySelector('.nav-link-btn');
         var dropdown = item.querySelector('.nav-dropdown');
         if (!btn || !dropdown) return false;
         var label = btn.textContent.trim().toLowerCase();
         return label === rawKey || label.indexOf(rawKey + ' ') === 0;
-      });
+      }) : null;
 
       if (matchedItem) {
         var titleText = matchedItem.querySelector('.nav-link-btn').textContent.trim();
@@ -117,7 +109,15 @@
             '<div class="list-group list-group-flush">' + linksHtml + '</div>' +
           '</div>';
         markActiveSidebarLinks(slot, currentPage, activePage);
+        return;
       }
+
+      try {
+        var resp = await fetch(new URL(partialPath, siteRoot), { cache: 'no-store' });
+        if (!resp.ok) return;
+        slot.innerHTML = await resp.text();
+        markActiveSidebarLinks(slot, currentPage, activePage);
+      } catch (_) {}
     }));
   }
 
