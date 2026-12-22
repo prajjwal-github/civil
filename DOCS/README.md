@@ -6,10 +6,11 @@ Static website for the **Department of Civil Engineering, Pimpri Chinchwad Colle
 
 ```text
 civil/
-├── index.html                          # 2-column portal home (spotlight ticker, 12-slide uncropped hero, 4 metric cards, Department Portal, Video Section, announcements, HOD card, Important Links, 11 Major Facilities, 6 Flyers, 10 Kshitij bulletins, 3 Testimonials)
+├── index.html                          # 2-column portal home (shared spotlight, 12-slide uncropped hero, 4 metric cards, Department Portal, Video Section, announcements, HOD card, Important Links, 11 Major Facilities, 6 Flyers, 10 Kshitij bulletins, 3 Testimonials)
 ├── *.html                              # 90 inner pages (91 root HTML pages total, lowercase filenames)
-├── partials/                           # 16 shared HTML fragments loaded via assets/js/site-components.js
-│   ├── site-header.html                # Top utility strip, brand header ("NBA Accredited", "NAAC Accredited with 'A' Grade"), sticky gold-lined 12-item navigation bar with nested submenus & mobile drawer
+├── partials/                           # 17 shared HTML fragments loaded via assets/js/site-components.js
+│   ├── site-header.html                # Top utility strip, brand header ("NBA Accredited", "NAAC Accredited with 'A' Grade"), sticky gold-lined 12-item bold navigation bar with nested submenus & mobile drawer
+│   ├── spotlight.html                  # Shared Spotlight marquee bar rendered below header on all 91 pages
 │   ├── site-footer.html                # 4-column master footer, campus map embed, legal strip, back-to-top button
 │   ├── video-card.html                 # Department Video card with links to video pages
 │   └── sidebar-*.html                  # 13 custom section sidebars (about, people, academics, mtech, phd, research, students, events, coe-3d, coe-weather, coe-bridgestone, iirs, videos); achievements & alumni sidebars auto-generate from the top navigation
@@ -17,18 +18,18 @@ civil/
 │   └── faculty-data.js                 # Structured dataset of 17 faculty profiles (12 completed Ph.D., 5 Ph.D. Pursuing)
 ├── assets/
 │   ├── css/
-│   │   └── style.css                   # Unified design system: :root CSS variables, header/footer, accessibility scaling & WCAG AA high-contrast mode, hero slider, cards, tables, accordions, mobile drawer & nested submenus
+│   │   └── style.css                   # Unified design system: :root CSS variables, header/footer, accessibility scaling & WCAG AA high-contrast mode, --shadow-sidebar, compact breadcrumbs, bold nav, mobile drawer & nested submenus
 │   ├── js/
-│   │   ├── site-components.js          # Loads partials/, resolves partial or nav-derived sidebars, highlights active nav & sidebar links, dispatches pccoe:site-shell-ready
+│   │   ├── site-components.js          # Loads partials/ (including partials/spotlight.html on all 91 pages), resolves sidebars, highlights active links, dispatches pccoe:site-shell-ready
 │   │   └── main.js                     # Sticky header, mobile drawer & nested submenu toggles (<1260px), hero slider/swipe, animated counters, font scale & high-contrast controls, reveal observer, back-to-top
-│   ├── images/                         # Local department photos, equipment photos, flyers, faculty portraits & logos (472 files)
+│   ├── images/                         # Local department photos, equipment photos, flyers, faculty portraits & logos (472 files, lowercase hyphenated filenames)
 │   ├── pdf/                            # Local department PDFs (160 files: syllabi, timetables, calendars, Kshitij bulletins, BoS/DAB, OPA reports)
 │   ├── videos/                         # Local CiESA logo video (ciesa-logo-video.mp4, 3.36 MB)
 │   └── vendor/bootstrap/               # Local Bootstrap 5.3.3 CSS & JS bundle
 ├── DOCS/
 │   ├── README.md                       # This developer handover guide
 │   └── Civil_Department_Website_Handover.pdf
-├── _redirects                          # Netlify 301 redirects (96 rules preserving /index.php and /pages/.../*.php routes)
+├── _redirects                          # Netlify 301 redirects (447 rules: 96 legacy .php routes + 351 renamed image URLs)
 └── netlify.toml                        # Netlify publish configuration (publish = ".")
 ```
 
@@ -42,60 +43,75 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/` in your browser.
 
-## 3. How to Update Shared Elements & Content
+## 3. Asset Folder & Naming Rules
+
+### Asset Folder Rules
+- **All website media must stay local** inside `assets/images/`, `assets/pdf/`, or `assets/videos/`. Never reference assets from `civil.pccoepune.com`, `www.pccoepune.com`, or third-party CDNs for department media.
+- Organize files cleanly by purpose inside lowercase folders:
+  - `assets/images/hero/` (home slider photos; keep low-resolution flyers out of the hero)
+  - `assets/images/faculty/`, `assets/images/admin-staff/`, `assets/images/toppers/`, `assets/images/university-rank-holders/`
+  - `assets/images/laboratories/`, `assets/images/facilities/`, `assets/images/mou-logos/`, `assets/images/placement-logos/`, `assets/images/books-published/`
+  - `assets/images/events/`, `assets/images/technical-events/`, `assets/images/competitions/`, `assets/images/industrial-visits/`, `assets/images/nss/`, `assets/images/sthaptya/`, `assets/images/sig/`, `assets/images/highlights/`
+  - `assets/images/3dprinting/`, `assets/images/weather-station/`, `assets/images/bridgestone/`, `assets/images/testimonial/`, `assets/images/social-icons/`, `assets/images/mtech-iii/`
+  - `assets/pdf/` (syllabi, timetables, academic calendars, bulletins, project reports, OPA) and `assets/videos/` (local MP4 videos `<= 50 MB`)
+
+### Image Naming Rules
+- Use **lowercase letters, digits, and single hyphens only** (`a-z`, `0-9`, `-`). Keep the original file extension lowercase (`.webp`, `.png`, `.jpg`, `.jpeg`).
+- **No spaces, no uppercase characters, no underscores, no parentheses or `&` symbols.**
+- Name each image descriptively after its subject on the page or data record:
+  - **Faculty / staff / toppers**: `faculty-<name>.webp`, `admin-staff-<name>.webp`, `be-topper-<name>.webp`, `rank-holder-<name>.webp`
+  - **Hero / sequences / workshops**: `hero-civil-01.webp`, `industrial-visit-01.webp`, `<page-name>-01.webp` (two-digit numbering)
+- **Alt text**: Every content `<img>` must have accurate, descriptive `alt` text matching the person or activity shown on the page or in `data/faculty-data.js`. Use `alt=""` with `aria-hidden="true"` only for decorative images.
+
+### How to Add or Replace an Image
+1. Save the optimized image using lowercase-hyphen naming (e.g., `assets/images/events/workshop-gis-2026-01.webp`) in the matching `assets/images/` subfolder.
+2. Reference it with a clean relative path (`assets/images/events/workshop-gis-2026-01.webp`), exact case matching on disk, and meaningful `alt="..."` text (add `loading="lazy"` below the fold).
+3. If renaming or replacing an existing image URL that was already published, append a `301` redirect rule to `_redirects`:
+   ```text
+   /assets/images/old/Old_Name.webp  /assets/images/new/new-name.webp  301
+   ```
+4. Verify locally via `python -m http.server 8000` at `360px` and `1440px` (HTTP 200, `naturalWidth > 0`, zero horizontal overflow).
+
+## 4. How to Update Shared Elements & Add a Page
 
 | What to update | File to edit |
 |---|---|
-| Colours, fonts, spacing, contrast tokens | `:root` & `body.contrast-high` in `assets/css/style.css` |
-| Header, top strip, navigation & nested submenus | `partials/site-header.html` |
-| Spotlight, 12 hero slides, metrics, notices, HOD card, facilities, 6 flyers | `index.html` |
+| Colours, fonts, shadows (`--shadow-sidebar`), contrast tokens | `:root` & `body.contrast-high` in `assets/css/style.css` |
+| Header (`calc()` responsive brand sizing), bold nav & submenus | `partials/site-header.html` |
+| Shared Spotlight bar across all 91 pages | `partials/spotlight.html` |
+| 12 hero slides, metrics, notices, HOD card, facilities, 6 flyers | `index.html` |
 | Footer contacts, links, campus map | `partials/site-footer.html` |
-| Section sidebar links | `partials/sidebar-*.html` (or top nav in `partials/site-header.html` for auto-generated `achievements` / `alumni` sidebars) |
+| Section sidebar links | `partials/sidebar-*.html` (or top nav in `partials/site-header.html` for `achievements` / `alumni`) |
 | Shared video card links | `partials/video-card.html` |
 | Faculty profiles (add/edit/remove) | `data/faculty-data.js` |
 | Inner page body content | Between `<!-- ===== PAGE CONTENT START ===== -->` and `<!-- ===== PAGE CONTENT END ===== -->` in the root `.html` file |
 
-## 4. How to Add a New Page
-
-1. Copy an existing inner page matching the layout (for example, `about.html` or `hod-desk.html`) and save it at the repository root with a **lowercase** filename (e.g., `new-page.html`).
-2. Update `<title>`, `<meta name="description">`, `<nav class="breadcrumbs-nav">`, and `<h1 class="page-title">`.
-3. Set `data-pccoe-sidebar="<section>"` (and `data-pccoe-sidebar-mode="partial"` if backed by a `partials/sidebar-*.html` file) plus `[data-pccoe-active]` if needed.
-4. Place the page markup inside `<!-- ===== PAGE CONTENT START ===== -->` and `<!-- ===== PAGE CONTENT END ===== -->`.
-5. Add the link to `partials/site-header.html` and the corresponding `partials/sidebar-*.html` so navigation and active states stay in sync.
+To add a new page: copy `about.html` or `hod-desk.html` to a lowercase root `.html` filename, update `<title>`, `<meta name="description">`, `<nav class="breadcrumbs-nav">`, `<h1 class="page-title">`, `data-pccoe-sidebar`, and add its link in `partials/site-header.html` + `partials/sidebar-*.html` (`partials/spotlight.html` is injected automatically by `assets/js/site-components.js`).
 
 ## 5. How to Deploy on Netlify
 
 The live site at `https://civilpccoepune.netlify.app/` is linked to GitHub repository `prajjwal-github/civil`:
 
-1. Log in to [Netlify](https://app.netlify.com/) and open **Add new site -> Import an existing project -> Deploy with GitHub**.
-2. Select **`prajjwal-github/civil`**.
-3. Confirm settings from `netlify.toml`:
-   - **Branch to deploy**: `main`
-   - **Build command**: *(empty)*
-   - **Publish directory**: `.`
-4. Click **Deploy site**. Netlify serves clean extensionless URLs and applies all **96** HTTP 301 redirect rules in `_redirects`.
+1. Log in to [Netlify](https://app.netlify.com/) -> **Add new site -> Import an existing project -> Deploy with GitHub** -> select **`prajjwal-github/civil`**.
+2. Settings from `netlify.toml`: Branch **`main`**, Build command *(empty)*, Publish directory **`.`**.
+3. Netlify serves extensionless URLs and enforces all **447** HTTP `301` redirect rules in `_redirects` (**96** legacy `.php` routes + **351** renamed image paths).
 
-## 6. Verification & Design Alignment Summary
+## 6. Verification & Rollback Checkpoints
 
-- **Site & Asset Inventory**: **91** lowercase root HTML pages (`index.html` + `90` inner pages), **16** partials in `partials/`, **638** local files under `assets/` (**472** images, **160** PDFs, **1** MP4 video at **3.36 MB**), **17** faculty profiles in `data/faculty-data.js` (**12** completed Ph.D., **5** Ph.D. pursuing), and **96** `_redirects` rules.
-- **Official Content Preservation**:
-  - `89` converted inner pages preserved `0` text differences, `0` link differences, and `0` image differences inside `PAGE CONTENT START..END` vs pre-redesign `main`.
-  - `index.html` and `faculty.html` retain all official `civil.pccoepune.com` figures (`2012`, `13 laboratories`, `14+ MoU`, UG `60` / PG `18`), verbatim `FROM HOD'S DESK` message by Dr. Ajay K. Gaikwad, 6 flyers (`#highlights-flyers`), 11 facilities, 10 *Kshitij* bulletins, 3 testimonials, and 17 faculty entries across Accordion, Grid, and Table views with `Faculty List (PDF)`.
-  - Deleted 8 unused legacy files (`assets/css/home.css`, `assets/css/pages.css`, `assets/js/components.js`, `partials/sidebar-achievements.html`, `partials/sidebar-alumni.html`, and 3 old `DOCS/screenshots/*.png` files).
-- **Local & Live QA Verification**:
-  - **Local (all 91 pages × 360px, 768px, 1440px = 273 checks)**: `0` horizontal overflow failures, `0` broken visible images, `0` console/page/HTTP errors; `429` referenced images, `130` referenced PDFs, and `1` video returned HTTP `200`; WCAG AA contrast **15/15** passing in normal mode (`4.76`–`18.92`) and **15/15** passing in high-contrast mode (`6.24`–`17.51`); `4/4` keyboard navigation checks passed; single-row 12-item desktop navigation verified at `1280px`, `1366px`, and `1536px` (`0` crowding/wrapping, drawer cleanly triggered below `1260px`).
-  - **Live (`https://civilpccoepune.netlify.app/`)**: Verified at `1440px` and `360px` on Home (12-item desktop nav, 12-slide hero, 4-column footer, mobile drawer + `About Us -> Our Progress in Action` nested submenu, `0.72rem` `11.52px` metric labels, `0` console/page/HTTP/overflow errors), `/faculty` (17 profiles, 12 Ph.D., Accordion/Grid/Table + filters + search), 5 sampled inner pages (`about`, `hod-desk`, `mtech`, `3d-printing-home`, `contact`) with sidebars loaded, and 3 legacy `.php` 301 redirects (`/pages/about_us/overview.php`, `/pages/faculty_staff/faculty.php`, `/pages/academics/mtech.php`).
-- **Rollback Tags**:
-  - `before-mayur-design` (`d9fd063`): state immediately prior to the unified design replacement.
-  - `before-final-push` (`18a66ec`): earlier Phase 1 safety checkpoint.
+- **UI & Contrast Alignment**: Department pill `+1px` / college name `-1px` (`calc(...)`), shared Spotlight (`partials/spotlight.html`) injected once on all 91 pages, bold `.nav-link-btn` (`700`) fitting on one row at `1280px`/`1366px`/`1536px`/`1440px`, compact breadcrumbs (`0.75rem`, `6px` gap, `8px` bottom margin), `--shadow-sidebar` (`0 1px 4px rgba(4, 40, 71, 0.12)`) on every sidebar card, and WCAG AA contrast (`>= 4.80:1` normal mode; `>= 4.80:1`–`17.51:1` high-contrast mode).
+- **Local & Live Verification**:
+  - **Local (`91` pages × `360px`, `768px`, `1440px` = `273` checks)**: `0` horizontal overflow failures, `0` broken visible images, `0` Spotlight/breadcrumb/sidebar-shadow failures, `430` referenced images / `131` PDFs / `1` video HTTP `200`, `351/351` image redirect targets HTTP `200`, `349` images renamed (including `78` people photos mapped from records), `379` `alt` attributes fixed. Zero unexpected text/link diffs vs `main`.
+  - **Live (`https://civilpccoepune.netlify.app/`)**: Verified at `1440px` and `360px` on Home (header sizing, 12-item weight-`700` single-row desktop nav & mobile drawer), 5 inner pages (`about`, `hod-desk`, `mtech`, `contact`, `iirs-about`), `faculty` (`17/17/17`, `12` Ph.D.), `rank-holders` (`46` images, `0` broken), Centre of Excellence (`3d-printing-home`), **12** old image URL `301` redirects, and **3** legacy `.php` `301` redirects (`0` overflow, `0` broken images, `0` local HTTP/console/page errors). Remaining 82 live routes and 339 image redirects were verified locally prior to merge.
+- **Rollback Tags**: `before-asset-update` (`7c5811f`), `before-mayur-design` (`d9fd063`), `before-final-push` (`18a66ec`).
 
-## 7. Files Over 10 MB to Compress or Re-Host (Priority Order)
+## 7. Remaining Items for the Department
 
-The following **14** local PDFs are **>= 10 MB** (with *Kshitij 2025-26 SEM 1.pdf* exceeding GitHub's 50 MB advisory threshold) and should be compressed or externally hosted:
+### 7.1 Fourteen Local PDFs >= 10 MB (Compress or Re-Host)
+*(No video exceeds 50 MB; only `assets/videos/ciesa-logo-video.mp4` at 3.36 MB is stored locally.)*
 
-| Priority | File Path | Current Size | Note |
+| Priority | File Path | Size | Note |
 |---|---|---|---|
-| 1 | `assets/pdf/bulletin/Kshitij 2025-26 SEM 1.pdf` | **82.84 MB** | Largest file; compress (< 15 MB) or re-host on Google Drive first |
+| 1 | `assets/pdf/bulletin/Kshitij 2025-26 SEM 1.pdf` | **82.84 MB** | Largest file; compress (`< 15 MB`) or re-host externally first |
 | 2 | `assets/pdf/syllabus/BTech Final Year/BTech Final Year 2023-24.pdf` | **26.33 MB** | Syllabus booklet with embedded scans |
 | 3 | `assets/pdf/Student-List-2025-26.pdf` | **22.48 MB** | Student roster PDF |
 | 4 | `assets/pdf/syllabus/TY BTech Civil/TY BTech 2023-24.pdf` | **22.30 MB** | Syllabus booklet |
@@ -110,13 +126,28 @@ The following **14** local PDFs are **>= 10 MB** (with *Kshitij 2025-26 SEM 1.pd
 | 13 | `assets/pdf/syllabus/MTech CM/M.Tech CM 2023-24.pdf` | **10.43 MB** | PG syllabus booklet |
 | 14 | `assets/pdf/syllabus/MTech CM/M.Tech CM 2021-22.pdf` | **10.04 MB** | PG syllabus booklet |
 
-*(Only one video exists—`assets/videos/ciesa-logo-video.mp4` at 3.36 MB—so no video exceeds 50 MB.)*
+### 7.2 Unavailable Official Documents (`civil.pccoepune.com` HTTP 404; Absent from Source Export)
+- `industry-mou.html`: **7** `MOULogos/*.webp` partner logos (`iirs.webp`, `igs.webp`, `icilm.webp`, `bai.webp`, `shirke.webp`, `eca.webp`, `pcerf.webp`) are missing on `civil.pccoepune.com` and omitted (17 partner `.png` logos remain active on `mou.html`).
+- `ongoing-research.html`, `research-development.html`, `research-team.html`: **`Group3.pdf`**, **`Group4.pdf`**, **`Group7.pdf`**, **`Group10.pdf`** (`Modal3`, `Modal4`, `Modal7`, `Modal10`) display *"Document unavailable on official site."*
+- `spardha-event-calendar.html`: **`mes-sem2-event-calendar-2025-26.pdf`** and **`mes-sem1-event-calendar-2024-25.pdf`** display *"(PDF unavailable on official site)"*.
+- `downloads.html`: **`Academic-Calendar-SY-B-Tech-2024-25-sem-I.pdf`** displays *"(PDF unavailable on official site)"*.
+- `timetables.html`: **`Syllabus booklet of SY B Tech (Civil)_22Oct 2021 Final(R1)-min.pdf`** displays *"(PDF unavailable on official site)"*.
 
-## 8. Official Source Gaps (`civil.pccoepune.com` HTTP 404)
+### 7.3 Ten Google Drive Video Iframes Needing Re-Share or YouTube Re-Upload
+All 10 embedded Google Drive preview videos return HTTP errors on `drive.google.com` and were not present in the local export:
 
-19 assets already broken on `civil.pccoepune.com` cannot be recovered without fresh copies from the department:
-- `industry-mou.html`: 7 missing `MOULogos/*.webp` images omitted so no broken icons appear.
-- `research-team.html`, `research-development.html`, `ongoing-research.html`: `Group3.pdf`, `Group4.pdf`, `Group7.pdf`, `Group10.pdf` unavailable on the official site.
-- `spardha-event-calendar.html`: `mes-sem1-event-calendar-2024-25.pdf` and `mes-sem2-event-calendar-2025-26.pdf` unavailable on the official site.
-- `downloads.html`: `Academic-Calendar-SY-B-Tech-2024-25-sem-I.pdf` unavailable on the official site.
-- `timetables.html`: `Syllabus booklet of SY B Tech (Civil)_22Oct 2021 Final(R1)-min.pdf` unavailable on the official site.
+| Page | Google Drive File ID | HTTP Status |
+|---|---|---|
+| `dept-video.html` | `1mkH533TlUMIRbm5HWeOddts-yLXTjrXs` | `404` |
+| `lab-videos.html` | `1Wv_mENS0DnIIr2xYEhS8FSQK5rUD9Oig` | `404` |
+| `lab-videos.html` | `1WZMHSxHk3WmE6G3bMiYQlUCmUzSprKEc` | `404` |
+| `lab-videos.html` | `1wJFQWkAeuDF8ne6eSrP4CxRRO9_zGnLw` | `404` |
+| `student-review.html` | `1PcxHZqgbTVyv7ilGTT2APw2UrAIQSbj4` | `401` |
+| `student-review.html` | `15sJNE_PeORzI2La4T7NJFa1x8blDyVCh` | `404` |
+| `student-review.html` | `1if7-bCr2FUzPC4EwT4axX49jFzK-Vsqo` | `404` |
+| `student-review.html` | `1SkqZIPsiAZs7GR8YM9r5Pqzwhoqc_C5B` | `404` |
+| `student-testimonial.html` | `167hfG77OZep1Cp3b3zSo6Sc-e94yxIrg` | `404` |
+| `student-testimonial.html` | `122gzvorn1erg0XwcdplNfgbZhfsrY-Fr` | `404` |
+
+### 7.4 External Third-Party Paper Link
+- `research-development.html` (line 1195, Serial No. 11 — Purohit, Chaudhari & Saraswat, 2023): Keeps external link `https://wjaets.com/sites/default/files/WJAETS-2023-0122.pdf` pending third-party publication/licence confirmation before mirroring locally.
