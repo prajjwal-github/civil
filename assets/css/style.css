@@ -60,6 +60,7 @@
   --shadow-sm: 0 2px 6px -1px rgba(3, 90, 145, 0.08), 0 1px 3px -1px rgba(3, 90, 145, 0.04);
   --shadow-md: 0 8px 20px -3px rgba(3, 90, 145, 0.11), 0 3px 6px -2px rgba(3, 90, 145, 0.05);
   --shadow-lg: 0 20px 32px -4px rgba(3, 90, 145, 0.14), 0 8px 12px -6px rgba(3, 90, 145, 0.06);
+  --shadow-sidebar: 0 1px 4px rgba(4, 40, 71, 0.12);
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -331,7 +332,7 @@ button {
 
 .college-name {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: calc(1.65rem - 1px);
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--pccoe-navy);
@@ -345,7 +346,7 @@ button {
   justify-content: center;
   gap: 0.65rem;
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: calc(1.32rem + 1px);
   font-weight: 800;
   color: #ffffff;
   background: linear-gradient(135deg, #042847 0%, #064579 55%, #0a63a8 100%);
@@ -370,7 +371,7 @@ button {
 
 @media (max-width: 575.98px) {
   .dept-title-text {
-    font-size: 0.96rem;
+    font-size: calc(0.96rem + 1px);
     padding: 0.38rem 1rem;
     letter-spacing: 0.04em;
     flex-wrap: wrap;
@@ -415,7 +416,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: linear-gradient(135deg, var(--pccoe-navy-darkest) 0%, var(--pccoe-navy) 55%, var(--pccoe-navy-mid) 100%);
+  background: linear-gradient(135deg, var(--pccoe-navy-darkest) 0%, var(--pccoe-navy) 55%, var(--pccoe-navy-royal) 100%);
   border-bottom: 2px solid var(--pccoe-gold-primary);
   box-shadow: 0 4px 20px rgba(3, 90, 145, 0.28);
   transition: all var(--transition-normal);
@@ -475,7 +476,7 @@ button {
   gap: 5px;
   color: #ffffff;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   padding: 0 11px;
@@ -959,10 +960,14 @@ button {
   align-self: flex-start;
 }
 
-.sidebar-card {
+.sidebar-card,
+aside .card,
+.internal-sidebar .card,
+[data-pccoe-sidebar] .card,
+[data-pccoe-video] .card {
   background: #ffffff;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sidebar) !important;
   border: 1px solid var(--border-light);
   overflow: hidden;
 }
@@ -2003,28 +2008,29 @@ button {
 .breadcrumbs-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.8125rem;
-  margin-bottom: 12px;
-  color: rgba(255, 255, 255, 0.75);
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .breadcrumbs-nav a {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
   transition: color var(--transition-fast);
 }
 
 .breadcrumbs-nav a:hover {
-  color: var(--pccoe-gold-bright);
+  color: #fef08a;
 }
 
 .breadcrumbs-nav i {
-  font-size: 0.7rem;
-  opacity: 0.6;
+  font-size: 0.68rem;
+  opacity: 0.85;
 }
 
 .breadcrumbs-nav .current-page {
-  color: var(--pccoe-gold-bright);
+  color: #fef08a;
   font-weight: 600;
 }
 
@@ -2912,7 +2918,7 @@ button {
   }
 
   .college-name {
-    font-size: 1.35rem;
+    font-size: calc(1.35rem - 1px);
   }
 
   .accreditation-ribbon {
@@ -3139,7 +3145,7 @@ button {
   }
 
   .college-name {
-    font-size: 1.08rem;
+    font-size: calc(1.08rem - 1px);
     line-height: 1.25;
   }
 
@@ -6011,6 +6017,7 @@ body.contrast-high {
 }
 
 body.contrast-high .brand-header,
+body.contrast-high .spotlight-wrapper,
 body.contrast-high .card,
 body.contrast-high .content-card,
 body.contrast-high .content-block-card,
@@ -6038,10 +6045,24 @@ body.contrast-high main table.table td {
 }
 
 body.contrast-high .sidebar-header,
-body.contrast-high .block-header {
+body.contrast-high .block-header,
+body.contrast-high .page-header-banner {
   background: #0b0f17 !important;
   color: #ffe066 !important;
   border-bottom: 2px solid #ffe066 !important;
+}
+
+body.contrast-high .spotlight-badge,
+body.contrast-high .breadcrumbs-nav .current-page {
+  color: #ffe066 !important;
+}
+
+body.contrast-high .spotlight-badge {
+  border-right-color: #ffe066 !important;
+}
+
+body.contrast-high .breadcrumbs-nav {
+  color: #f1f5f9 !important;
 }
 
 body.contrast-high .college-name,

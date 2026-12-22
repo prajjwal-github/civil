@@ -121,8 +121,21 @@
     }));
   }
 
+  function ensureSpotlightSlot() {
+    if (document.querySelector('[data-pccoe-spotlight]')) return;
+    if (document.querySelector('.spotlight-container')) return;
+    var headerSlot = document.querySelector('[data-pccoe-header]');
+    if (!headerSlot || !headerSlot.parentNode) return;
+    var slot = document.createElement('div');
+    slot.setAttribute('data-pccoe-spotlight', '');
+    headerSlot.insertAdjacentElement('afterend', slot);
+  }
+
+  ensureSpotlightSlot();
+
   Promise.all([
     loadPartial('[data-pccoe-header]', 'partials/site-header.html'),
+    loadPartial('[data-pccoe-spotlight]', 'partials/spotlight.html'),
     loadPartial('[data-pccoe-video]', 'partials/video-card.html'),
     loadPartial('[data-pccoe-footer]', 'partials/site-footer.html')
   ]).then(function () {
