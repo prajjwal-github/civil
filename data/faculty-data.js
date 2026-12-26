@@ -13,7 +13,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Construction Management",
     "email": "ajay.gaikwad@pccoepune.org",
     "phone": "9822406840",
-    "image": "assets/images/faculty/faculty-a-k-gaikwad.webp",
+    "image": "assets/images/common/faculty/faculty-a-k-gaikwad.webp",
     "personalWebsite": "https://mechanicsajay.weebly.com/",
     "googleScholar": "https://scholar.google.co.in/citations?user=3XrzNLwAAAAJ&hl=en"
   },
@@ -27,7 +27,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Environmental Engineering",
     "email": "sandip.mali@pccoepune.org",
     "phone": "9822288409",
-    "image": "assets/images/faculty/faculty-s-t-mali.webp",
+    "image": "assets/images/common/faculty/faculty-s-t-mali-02.webp",
     "personalWebsite": "https://sandipmali.weebly.com/",
     "googleScholar": "https://scholar.google.com/citations?user=dJRf6V0AAAAJ&hl=en"
   },
@@ -41,7 +41,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Water Management",
     "email": "shilpa.motegaonkar@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-s-s-motegaonkar.jpg",
+    "image": "assets/images/common/faculty/faculty-s-s-motegaonkar.webp",
     "personalWebsite": "https://shilpamotegaonkar.wixsite.com/shilpa-satish-motega",
     "googleScholar": "https://scholar.google.com/citations?user=hJOEowwAAAAJ&hl=enhttps://scholar.google.co.in/citations?user=3XrzNLwAAAAJ&hl=en"
   },
@@ -55,7 +55,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Alternative Material, Industrial Waste Materials",
     "email": "dhirajkumar.lal@pccoepune.org",
     "phone": "9763710463, 8788371126",
-    "image": "assets/images/faculty/faculty-d-s-lal.webp",
+    "image": "assets/images/common/faculty/faculty-d-s-lal.webp",
     "personalWebsite": "https://sites.google.com/view/dsl-civil-innovation/home",
     "googleScholar": "https://scholar.google.co.in/citations?user=bduF-_AAAAAJ&hl=en"
   },
@@ -69,7 +69,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Construction Technology & Management",
     "email": "rahul.chaudhari@pccoepune.org",
     "phone": "9850094009",
-    "image": "assets/images/faculty/faculty-r-s-chaudhari.webp",
+    "image": "assets/images/common/faculty/faculty-r-s-chaudhari.webp",
     "personalWebsite": "https://sites.google.com/pccoepune.org/rahul-s-chaudhari/home",
     "googleScholar": "https://scholar.google.co.in/citations?user=EYpoMq8AAAAJ&hl=en"
   },
@@ -83,7 +83,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Construction Management",
     "email": "jayshree.changade@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-j-n-changade.webp",
+    "image": "assets/images/common/faculty/faculty-j-n-changade.webp",
     "personalWebsite": "https://sites.google.com/pccoepune.org/jnchangade/home",
     "googleScholar": "https://scholar.google.co.in/citations?user=LcLw2l4AAAAJ&hl=en"
   },
@@ -97,7 +97,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Construction Management",
     "email": "swapnil.gorade@pccoepune.org",
     "phone": "9226363282",
-    "image": "assets/images/faculty/faculty-s-b-gorade.webp",
+    "image": "assets/images/common/faculty/faculty-s-b-gorade.webp",
     "personalWebsite": "https://sites.google.com/pccoepune.org/swapnilgorade/home",
     "googleScholar": "https://scholar.google.co.in/citations?user=LIISJTYAAAAJ&hl=en"
   },
@@ -111,7 +111,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Structural Engineering",
     "email": "pratima.kalokhe@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-p-v-kalokhe.webp",
+    "image": "assets/images/common/faculty/faculty-p-v-kalokhe.webp",
     "personalWebsite": "https://sites.google.com/view/pratima-kalokhe/contact-details",
     "googleScholar": "https://scholar.google.com/citations?user=HeNbiUcAAAAJ&hl=en"
   },
@@ -125,7 +125,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Structural Engineering",
     "email": "kanchan.dhapekar@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-k-d-dhapekar.webp",
+    "image": "assets/images/common/faculty/faculty-k-d-dhapekar.webp",
     "personalWebsite": "https://sites.google.com/pccoepune.org/mrskanchandhapekar/home",
     "googleScholar": "https://scholar.google.co.in/citations?user=73k8efkAAAAJ&hl=en"
   },
@@ -139,7 +139,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Environmental Engineering",
     "email": "tanmay.khambekar@pccoepune.org",
     "phone": "9860608353",
-    "image": "assets/images/faculty/faculty-tanmay-s-khambekar.webp",
+    "image": "assets/images/common/faculty/faculty-tanmay-s-khambekar.webp",
     "personalWebsite": "https://sites.google.com/view/tanmay-shrikant-khambekar/home",
     "googleScholar": "https://scholar.google.co.in/citations?user=co9r6FsAAAAJ&hl=en"
   },
@@ -153,7 +153,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Hydraulics",
     "email": "nameeta.sane@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-n-s-sane.webp",
+    "image": "assets/images/common/faculty/faculty-n-s-sane.webp",
     "personalWebsite": "https://sites.google.com/pccoepune.org/nameetasane",
     "googleScholar": "https://scholar.google.com/citations?hl=en&user=1DqP4ZoAAAAJ"
   },
@@ -167,7 +167,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Geotechnical Engineering",
     "email": "shailendra.banne@pccoepune.org",
     "phone": "9766481942",
-    "image": "assets/images/faculty/faculty-s-p-banne.webp",
+    "image": "assets/images/common/faculty/faculty-s-p-banne.webp",
     "personalWebsite": "https://bannemtech.wordpress.com/",
     "googleScholar": "https://scholar.google.com/citations?user=3tRKjO8AAAAJ&hl=en"
   },
@@ -181,7 +181,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Structures Engineering",
     "email": "swapnil.kurhade@pccoepune.org",
     "phone": "9960947554",
-    "image": "assets/images/faculty/faculty-s-d-kurhade.webp",
+    "image": "assets/images/common/faculty/faculty-s-d-kurhade.webp",
     "personalWebsite": "https://sites.google.com/view/swapnilkurhadee/home",
     "googleScholar": "https://scholar.google.co.in/citations?user=HujTGHoAAAAJ&hl=en"
   },
@@ -195,7 +195,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Environmental Engineering",
     "email": "anushree.chandragade@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-a-a-chandragade.webp",
+    "image": "assets/images/common/faculty/faculty-a-a-chandragade.webp",
     "personalWebsite": "https://sites.google.com/pccoepune.org/anushree-chandragade/home?authuser=0",
     "googleScholar": "https://scholar.google.com/citations?hl=en&user=VuMMUhIAAAAJ"
   },
@@ -209,7 +209,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Investigation into Sustainable Construction Materials",
     "email": "pankaj.mali@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-p-r-mali.webp",
+    "image": "assets/images/common/faculty/faculty-p-r-mali.webp",
     "personalWebsite": "https://sites.google.com/pccoepune.org/pankaj-mali/about?authuser=0",
     "googleScholar": "https://scholar.google.com/citations?user=RX2dKdoAAAAJ&hl=en"
   },
@@ -223,7 +223,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Water Resources Engineering, Hydrology, Urban Hydrology, Hydrological Modelling, Remote Sensing and GIS",
     "email": "vinay.rangari@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-vinay-ashok-rangari.jpeg",
+    "image": "assets/images/common/faculty/faculty-vinay-ashok-rangari.webp",
     "personalWebsite": "https://sites.google.com/view/dr-vinay-ashok-rangari/home?authuser=0.",
     "googleScholar": "https://scholar.google.com/citations?user=92u4DpgAAAAJ&hl=en"
   },
@@ -237,7 +237,7 @@ const CIVIL_FACULTY_DATA = [
     "aoi": "Transportation Network and Safety Modelling, Traffic Simulation Modelling, Pervasive Traffic Data, Surrogate Safety Measures, Highway Safety, Highway Design, and Dynamic speed warning system development.",
     "email": "suresh.nama@pccoepune.org",
     "phone": "",
-    "image": "assets/images/faculty/faculty-suresh-nama.jpeg",
+    "image": "assets/images/common/faculty/faculty-suresh-nama.webp",
     "personalWebsite": "https://sites.google.com/view/sureshnama",
     "googleScholar": "https://scholar.google.co.in/citations?user=xoTlpA4AAAAJ&hl=en"
   }

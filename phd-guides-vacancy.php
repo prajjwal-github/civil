@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
+  <title>Ph.D. Guides &amp; Vacancy Positions | PCCOE Civil Engineering</title>
+  <meta name="description" content="Discover open PhD vacancies under expert guides at PCCOE Civil Engineering. Check eligibility, seats available, and apply for 2025 admissions today.">
+  <meta name="theme-color" content="#035a91">
+  <link rel="icon" type="image/webp" href="assets/images/common/pccoe-favicon.webp">
+
+  <!-- Fonts and icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+
+  <!-- Shared Design System & Component Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Shared Site Header & Navigation -->
+  <div data-pccoe-header></div>
+
+  <!-- Page Header Banner -->
+  <section class="page-header-banner" aria-label="Page Title and Hierarchy">
+    <div class="container">
+      <nav class="breadcrumbs-nav" aria-label="Breadcrumbs">
+        <a href="index.php"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span>Ph.D. Research Centre</span>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span class="current-page">Ph.D. Guides &amp; Vacancy Positions</span>
+      </nav>
+      <h1 class="page-title">Ph.D. Guides &amp; Vacancy Positions</h1>
+      <p class="page-subtitle">Department of Civil Engineering, Pimpri Chinchwad College of Engineering (PCCOE), Pune.</p>
+    </div>
+  </section>
+
+  <!-- Main Content with Sidebar -->
+  <main class="container py-4" id="main-content">
+    <div class="row g-4">
+
+      <aside class="col-lg-3 col-md-4" aria-label="Section Navigation">
+        <div>
+          <div data-pccoe-sidebar="phd"></div>
+          <div data-pccoe-video></div>
+        </div>
+      </aside>
+
+      <!-- ===== PAGE CONTENT START ===== -->
+      <div class="col-lg-9 col-md-8">
+<div class="card shadow-sm border-0 mb-4 overflow-hidden">
+  <h2 class="card-header bg-info text-white text-uppercase py-3 px-4 m-0 h6">Ph.D. Guides &amp; Vacancy Positions</h2>
+  <div class="card-body">
+    <div>
+				
+				
+				
+                <div id="sandipmali" class="faculty_card p-3 m-2 d-flex">
+
+                    <div class="row">
+
+                        <div class="col-md-4 d-flex flex-md-column justify-content-left align-items-center">
+
+                            <img alt="Dr. A. K. Gaikwad" src="assets/images/common/faculty/faculty-a-k-gaikwad.webp" loading="lazy" class="p-2 mt-3 faculty_img img-fluid">
+
+                        </div>
+
+                        <div class="col-md-8">
+
+                            <div class="fw-bold h5 p-2 mb-0 text-primary">A. K. Gaikwad</div>
+
+                            <div class="row p-2 d-flex justify-content-center align-items-center">
+
+                                <dt class="col-sm-4">Designation:</dt>
+
+                                <dd class="col-sm-8">
+
+                                   Professor and HoD Civil Engineering
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">Qualification:</dt>
+
+                                <dd class="col-sm-8">
+
+                                   Ph. D.(Construction Management)
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">No. of Ph.D. Students registered</dt>
+
+                                <dd class="col-sm-8">
+
+                                  01
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">Vacancy</dt>
+
+                                <dd class="col-sm-8">
+
+                                   03
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">Completed</dt>
+
+                                <dd class="col-sm-8">
+
+                                    0
+
+                                </dd>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+               
+                <div id="sandipmali" class="faculty_card p-3 m-2 d-flex">
+
+                    <div class="row">
+
+                        <div class="col-md-4 d-flex flex-md-column justify-content-left align-items-center">
+
+                            <img alt="Dr. R. S. Chaudhari" src="assets/images/common/faculty/faculty-r-s-chaudhari.webp" loading="lazy" class="p-2 mt-3 faculty_img img-fluid">
+
+                        </div>
+
+                        <div class="col-md-8">
+
+                            <div class="fw-bold h5 p-2 mb-0 text-primary"> Dr. R. S. Chaudhari</div>
+
+                            <div class="row p-2 d-flex justify-content-center align-items-center">
+
+                                <dt class="col-sm-4">Designation:</dt>
+
+                                <dd class="col-sm-8">
+
+                                    Assistant Professor
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">Qualification:</dt>
+
+                                <dd class="col-sm-8">
+
+                                   Ph.D. (Construction Technology & Management)
+
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">No. of Ph.D. Students registered</dt>
+
+                                <dd class="col-sm-8">
+
+                                   0
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">Vacancy</dt>
+
+                                <dd class="col-sm-8">
+
+                                    4
+
+                                </dd>
+
+
+
+                                <dt class="col-sm-4">Completed</dt>
+
+                                <dd class="col-sm-8">
+
+                                    0
+
+                                </dd>
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+				
+				 
+				
+				
+				
+				
+				
+                
+            </div>
+  </div>
+</div>
+      </div>
+      <!-- ===== PAGE CONTENT END ===== -->
+
+    </div>
+  </main>
+
+  <!-- Shared Master Footer & Back to Top -->
+  <div data-pccoe-footer></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/site-components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
