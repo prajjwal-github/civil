@@ -32,7 +32,7 @@ civil/
 ├── DOCS/
 │   ├── README.md                       # This developer handover guide
 │   └── Civil_Department_Website_Handover.pdf
-├── .htaccess                           # Live Apache RewriteRules (1,009 rules: 95 legacy /pages/*.php + 91 .html->.php + 822 1-hop media redirects + guarded extensionless PHP route) + headers/MIME config
+├── .htaccess                           # Live Apache RewriteRules (1,013 total: 3 dynamic-base + 1,009 1-hop R=301 redirects via %{ENV:BASE} + 1 extensionless internal rewrite) + headers/MIME config
 ├── _redirects                          # Reference mirror of all 1,010 rules (note: Netlify static hosting does not execute PHP)
 └── netlify.toml                        # Legacy Netlify publish configuration (publish = ".")
 ```
@@ -102,7 +102,7 @@ To add a new page: copy `about.php` or `hod-desk.php` to a lowercase root `.php`
   | `assets/images/undated/hero/hero-civil-07-majhi-vasundhara-competition.webp` | `107,010` B (`104.5 KB`) | `4032x2268 -> 1440x810`; reached `q=40` at `1440px` rendered-width floor (`SSIM 0.9139`) |
   | `assets/images/undated/hero/hero-civil-10-art-of-surveying-practical.webp` | `134,760` B (`131.6 KB`) | `1379x622` native width (`< 1440px`); reached `q=40` without shrinking below floor (`SSIM 0.9459`) |
 
-- **Redirects**: `.htaccess` carries **1,009** `RewriteRule`s (**95** legacy `/pages/.../*.php`, **91** `/X.html -> /X.php`, **822** direct 1-hop media redirects, **1** guarded extensionless rewrite `^(.+?)/?$ $1.php`), mirrored in `_redirects` (**1,010** rules), with **0 chains** and **0 missing targets**.
+- **Redirects**: `.htaccess` carries **1,013** `RewriteRule`s (**3** dynamic `%{ENV:BASE}` rules, **95** legacy `/pages/.../*.php`, **91** `/X.html -> /X.php`, **822** direct 1-hop media redirects, **1** guarded extensionless rewrite `^([^/.]+)$ $1.php` using `%{REQUEST_FILENAME}.php -f`, **1** trailing-slash `301` using `%{ENV:BASE}$1`), working identically at domain root `/` or any subfolder (`/civil-new/`), mirrored in `_redirects` (**1,010** rules), with **0 chains** and **0 missing targets**.
 - **Rollback Tags**: `before-php-year-webp` (`b943865`, pre-PHP/year-wise/WebP static site), `before-asset-update` (`7c5811f`), `before-mayur-design` (`d9fd063`), `before-final-push` (`18a66ec`).
 
 ## 7. Remaining Items for the Department

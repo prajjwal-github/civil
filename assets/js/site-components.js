@@ -19,6 +19,7 @@
 
   function currentPageName() {
     var pathname = window.location.pathname;
+    if (!pathname || pathname.endsWith('/')) return 'index.php';
     var raw = decodeURIComponent(pathname.split('/').filter(Boolean).pop() || 'index.php').toLowerCase();
     if (raw.endsWith('.html')) raw = raw.slice(0, -5) + '.php';
     return raw.endsWith('.php') ? raw : raw + '.php';
