@@ -227,7 +227,8 @@ Options -Indexes
   RewriteRule "^assets/images/3dprinting/small-scale-3d-concrete-printer-01\.png$" /assets/images/common/3dprinting/small-scale-3d-concrete-printer-01.webp [R=301,L]
   RewriteRule "^assets/images/3dprinting/small-scale-3d-concrete-printer-02\.jpg$" /assets/images/common/3dprinting/small-scale-3d-concrete-printer-02.webp [R=301,L]
   RewriteRule "^assets/images/3dprinting/visitor-request-3d\.jpeg$" /assets/images/common/3dprinting/visitor-request-3d.webp [R=301,L]
-  RewriteRule "^assets/images/Alumni meet pics\.webp$" /assets/images/undated/Alumni meet pics.webp [R=301,L]
+  RewriteRule "^assets/images/Alumni meet pics\.webp$" /assets/images/undated/alumni-meet-pics.webp [R=301,L]
+  RewriteRule "^assets/images/undated/Alumni meet pics\.webp$" /assets/images/undated/alumni-meet-pics.webp [R=301,L]
   RewriteRule "^assets/images/CiESA_Structure\.webp$" /assets/images/common/CiESA_Structure.webp [R=301,L]
   RewriteRule "^assets/images/Ciesa_Logo\.webp$" /assets/images/common/Ciesa_Logo.webp [R=301,L]
   RewriteRule "^assets/images/Competiton\(1\)\.webp$" /assets/images/undated/competitions/competitions-poster-model-01.webp [R=301,L]
@@ -1033,9 +1034,9 @@ Options -Indexes
   RewriteRule "^assets/images/weather-station/weather_station_news\.png$" /assets/images/2023/weather-station/weather-station-news.webp [R=301,L]
   RewriteRule "^assets/videos/ciesa-logo-video\.mp4$" /assets/videos/common/ciesa-logo-video.mp4 [R=301,L]
 
-  # 4. Extensionless clean URLs (/about -> about.php internal rewrite, zero redirect loop)
+  # 4. Extensionless clean URLs (/about -> about.php internal rewrite only if .php exists)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteCond %{DOCUMENT_ROOT}/$1.php -f
   RewriteRule ^(.+?)/?$ $1.php [L]
 </IfModule>

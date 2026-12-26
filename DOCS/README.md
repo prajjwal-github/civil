@@ -32,8 +32,8 @@ civil/
 ├── DOCS/
 │   ├── README.md                       # This developer handover guide
 │   └── Civil_Department_Website_Handover.pdf
-├── .htaccess                           # Live Apache RewriteRules (1,008 rules: 95 legacy /pages/*.php + 91 .html->.php + 821 1-hop media redirects + extensionless PHP route) + headers/MIME config
-├── _redirects                          # Reference mirror of all 1,009 rules (note: Netlify static hosting does not execute PHP)
+├── .htaccess                           # Live Apache RewriteRules (1,009 rules: 95 legacy /pages/*.php + 91 .html->.php + 822 1-hop media redirects + guarded extensionless PHP route) + headers/MIME config
+├── _redirects                          # Reference mirror of all 1,010 rules (note: Netlify static hosting does not execute PHP)
 └── netlify.toml                        # Legacy Netlify publish configuration (publish = ".")
 ```
 
@@ -92,12 +92,17 @@ To add a new page: copy `about.php` or `hod-desk.php` to a lowercase root `.php`
 ## 6. Verification & Rollback Checkpoints
 
 - **Total Media Size Reduction**: Local images shrunk from **`98,960,606` bytes (~94.38 MB)** across `472` files (`86` JPG, `87` PNG, `13` JPEG, `274` WebP, `11` SVG, `1` PDF) to **`23,295,974` bytes (~22.22 MB)** across `472` files (`460` WebP, `11` SVG, `1` PDF) — a **76.5% reduction**, with all `161` PDFs and `1` video (`3,518,159` bytes) verified byte-identical by SHA-256.
-- **4 Hero WebP Exceptions Over 100 KB** (constrained by 1440px rendered-width floor at `q=40`):
-  - `assets/images/2025-26/hero/hero-civil-03-higher-studies-2025-26.webp` (`133,892` B)
-  - `assets/images/undated/hero/hero-civil-06-fdp-pedagogical-innovations.webp` (`122,488` B)
-  - `assets/images/undated/hero/hero-civil-07-majhi-vasundhara-competition.webp` (`107,010` B)
-  - `assets/images/undated/hero/hero-civil-10-art-of-surveying-practical.webp` (`134,760` B)
-- **Redirects**: `.htaccess` carries **1,008** `RewriteRule`s (**95** legacy `/pages/.../*.php`, **91** `/X.html -> /X.php`, **821** direct 1-hop media redirects, **1** extensionless fallback), with **0 chains** and **0 missing targets**.
+- **4 Hero WebP Exceptions Over 100 KB**:
+  All 4 exceptions are full-width `1440px` home hero banners that could not fit `<= 100,000` bytes at `quality >= 40` without downscaling below their `1440px` rendered-width floor (`1379px` native width for slide 10):
+
+  | Path | Size | Reason |
+  |---|---|---|
+  | `assets/images/2025-26/hero/hero-civil-03-higher-studies-2025-26.webp` | `133,892` B (`130.8 KB`) | `1536x1024 -> 1440x960`; reached `q=40` at `1440px` rendered-width floor (`SSIM 0.9501`) |
+  | `assets/images/undated/hero/hero-civil-06-fdp-pedagogical-innovations.webp` | `122,488` B (`119.6 KB`) | `1600x927 -> 1440x834`; reached `q=40` at `1440px` rendered-width floor (`SSIM 0.9142`) |
+  | `assets/images/undated/hero/hero-civil-07-majhi-vasundhara-competition.webp` | `107,010` B (`104.5 KB`) | `4032x2268 -> 1440x810`; reached `q=40` at `1440px` rendered-width floor (`SSIM 0.9139`) |
+  | `assets/images/undated/hero/hero-civil-10-art-of-surveying-practical.webp` | `134,760` B (`131.6 KB`) | `1379x622` native width (`< 1440px`); reached `q=40` without shrinking below floor (`SSIM 0.9459`) |
+
+- **Redirects**: `.htaccess` carries **1,009** `RewriteRule`s (**95** legacy `/pages/.../*.php`, **91** `/X.html -> /X.php`, **822** direct 1-hop media redirects, **1** guarded extensionless rewrite `^(.+?)/?$ $1.php`), mirrored in `_redirects` (**1,010** rules), with **0 chains** and **0 missing targets**.
 - **Rollback Tags**: `before-php-year-webp` (`b943865`, pre-PHP/year-wise/WebP static site), `before-asset-update` (`7c5811f`), `before-mayur-design` (`d9fd063`), `before-final-push` (`18a66ec`).
 
 ## 7. Remaining Items for the Department
