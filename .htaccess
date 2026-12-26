@@ -1055,7 +1055,6 @@ Options -Indexes
   # Trailing-slash form (/about/ -> 301 to extensionless within current folder only if .php exists)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} ^(.+?)/+$
-  RewriteCond %1.php -f
+  RewriteCond %{REQUEST_FILENAME}.php -f
   RewriteRule ^([^/.]+)/+$ %{ENV:BASE}$1 [R=301,L]
 </IfModule>
